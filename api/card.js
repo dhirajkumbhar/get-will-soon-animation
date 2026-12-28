@@ -38,7 +38,8 @@ export default async function handler(req, res) {
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
 
-  const title = `Get Well Soon${name ? " " + escapeHtml(name) : ""} | ${escapeHtml(agent)}`;
+  const title = name ? `Dear, ${name}, Get Well Soon From ${agent}`: `Get Well Soon From ${agent}`;
+
   const description = escapeHtml(msg);
   const safeImage = escapeHtml(previewImage);
 

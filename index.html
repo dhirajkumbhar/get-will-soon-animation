@@ -1287,7 +1287,7 @@
                          img.src = URL.createObjectURL(file);
                     });
                }
-             
+
                thumbFileInput.addEventListener("change", async (e) => {
                     const file = e.target.files[0];
                     if (!file) return;
@@ -1431,7 +1431,19 @@
 
                document.getElementById("btn-wa").addEventListener("click", () => {
                     const link = shortShareUrl || buildShareUrl(currentData);
-                    const text = `Get Well Soon ${currentData.name}! Here is a special card from ${currentData.agent}:\n${link}`;
+                    const text =
+                         `🌸 *Get Well Soon, ${currentData.name}!* 🌸
+
+                         Wishing You A Speedy Recovery, Good Health, And Happiness. May You Feel Better With Each Passing Day!
+
+                         Here’s A Special Get-Well-Soon Card From *${currentData.agent}*, Sent With Warm Wishes And Heartfelt Regards.
+
+                         💌 *View Your Special Card:* ${link}
+
+                         Take Care And Get Well Soon! git add .
+git commit -m "Update WhatsApp share message with bold formatting"
+git push❤️`;
+
                     const waUrl = currentData.phone
                          ? `https://wa.me/${currentData.phone}?text=${encodeURIComponent(text)}`
                          : `https://wa.me/?text=${encodeURIComponent(text)}`;

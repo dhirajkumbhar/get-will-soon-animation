@@ -1380,6 +1380,79 @@
                     }
                });
           })();
+
+          let shortShareUrl = "";
+
+          form.addEventListener("submit", async (e) => {
+               e.preventDefault();
+               const rawPhone = document.getElementById("f-phone").value.replace(/\D/g, "");
+               const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+
+               const payload = {
+                    name: document.getElementById("f-name").value.trim(),
+                    msg: document.getElementById("f-msg").value.trim(),
+                    agent: document.getElementById("f-agent").value.trim(),
+                    phone,
+                    poster: hostedPosterUrl,
+                    thumb: hostedThumbUrl
+               };
+
+               applyDetails(payload);
+               formWrap.classList.add("hidden");
+               agentBar.classList.add("show");
+               shortShareUrl = "";
+
+               // Show loading state on Copy button while generating short link
+               const copyBtn = document.getElementById("btn-copy");
+               const waBtn = document.getElementById("btn-wa");
+               copyBtn.disabled = true;
+               waBtn.disabled = true;
+               showToast("Creating short link...");
+
+               try {
+                    const res = await fetch("/api/save", {
+                         method: "POST",
+                         headers: { "Content-Type": "application/json" },
+                         body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.id) {
+                         shortShareUrl = `${window.location.origin}/c/${data.id}`;
+                         showToast("Short link ready!");
+                    } else {
+                         showToast("Short link failed: " + (data.error || res.status));
+                    }
+               } catch (err) {
+                    showToast("Short link error — check Console (F12)");
+               } finally {
+                    copyBtn.disabled = false;
+                    waBtn.disabled = false;
+               }
+          });
+
+          document.getElementById("btn-copy").addEventListener("click", () => {
+               const link = shortShareUrl || buildShareUrl(currentData);
+               const copyPromise = (navigator.clipboard && window.isSecureContext)
+                    ? navigator.clipboard.writeText(link).catch(() => fallbackCopy(link))
+                    : fallbackCopy(link);
+
+               copyPromise
+                    .then(() => showToast(shortShareUrl ? "Short link copied!" : "Long link copied (fallback)"))
+                    .catch(() => prompt("Copy this link:", link));
+          });
+
+          document.getElementById("btn-wa").addEventListener("click", () => {
+               const link = shortShareUrl || buildShareUrl(currentData);
+               const text = `Get Well Soon ${currentData.name}! Here is a special card from ${currentData.agent}:\n${link}`;
+               const waUrl = currentData.phone
+                    ? `https://wa.me/${currentData.phone}?text=${encodeURIComponent(text)}`
+                    : `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+               const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+               if (!win) {
+                    window.location.href = waUrl;
+               }
+          });
      </script>
 </body>
 

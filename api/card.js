@@ -5,7 +5,7 @@ export default async function handler(req, res) {
     id,
     name = "",
     msg = "Wishing you a speedy recovery and good health!",
-    agent = "Niraj Kumbhar",
+    agent = "SUDHAKAR KUMBHAR",
     poster = "",
     thumb = "",
   } = req.query;

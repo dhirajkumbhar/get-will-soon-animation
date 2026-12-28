@@ -1432,17 +1432,15 @@
                document.getElementById("btn-wa").addEventListener("click", () => {
                     const link = shortShareUrl || buildShareUrl(currentData);
                     const text =
-                         `🌸 *Get Well Soon, ${currentData.name}!* 🌸
-
-                         Wishing You A Speedy Recovery, Good Health, And Happiness. May You Feel Better With Each Passing Day!
+                         `🌸 *Mr/Mrs. ${currentData.name}, Get Well Soon* 🌸
 
                          Here’s A Special Get-Well-Soon Card From *${currentData.agent}*, Sent With Warm Wishes And Heartfelt Regards.
 
-                         💌 *View Your Special Card:* ${link}
+                         💌 *View Your Special Card:*
 
-                         Take Care And Get Well Soon! git add .
-git commit -m "Update WhatsApp share message with bold formatting"
-git push❤️`;
+                         ${link}
+
+                         Take Care And Get Well Soon! ❤️`;
 
                     const waUrl = currentData.phone
                          ? `https://wa.me/${currentData.phone}?text=${encodeURIComponent(text)}`

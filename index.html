@@ -1263,7 +1263,32 @@
                     statusEl.className = "upload-status";
                });
 
-               thumbFileInput.addEventListener("change", (e) => {
+               function compressThumbnail(file, maxWidth = 1200, maxHeight = 630, quality = 0.8) {
+                    return new Promise((resolve) => {
+                         const img = new Image();
+                         img.onload = () => {
+                              let { width, height } = img;
+                              const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
+                              width = Math.round(width * ratio);
+                              height = Math.round(height * ratio);
+
+                              const canvas = document.createElement("canvas");
+                              canvas.width = width;
+                              canvas.height = height;
+                              canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+
+                              canvas.toBlob(
+                                   (blob) => resolve(blob || file),
+                                   "image/jpeg",
+                                   quality
+                              );
+                         };
+                         img.onerror = () => resolve(file);
+                         img.src = URL.createObjectURL(file);
+                    });
+               }
+             
+               thumbFileInput.addEventListener("change", async (e) => {
                     const file = e.target.files[0];
                     if (!file) return;
                     if (!file.type.startsWith("image/")) {
@@ -1274,7 +1299,9 @@
                     thumbPreviewImg.src = URL.createObjectURL(file);
                     thumbPreviewWrap.classList.add("show");
                     hostedThumbUrl = "";
-                    uploadToImgBB(file, thumbStatusEl, (url) => { hostedThumbUrl = url; });
+                    setStatus(thumbStatusEl, "Optimizing thumbnail...", "");
+                    const fastThumb = await compressThumbnail(file);
+                    uploadToImgBB(fastThumb, thumbStatusEl, (url) => { hostedThumbUrl = url; });
                });
 
                removeThumbBtn.addEventListener("click", () => {

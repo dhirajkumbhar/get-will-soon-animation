@@ -33,149 +33,51 @@
 }
 
 /* ---------- Mobile Portrait (≤ 720px) ---------- */
+/* ---------- Mobile Portrait (≤ 720px) ---------- */
 @media (max-width: 720px) {
 
-     /* Hide decorative 3D shapes so form stays clean & fast */
-     .bg-shape {
-          display: none;
-     }
-
-     #agent-form-wrap {
-          padding: 14px 12px 28px;
-          align-items: flex-start;
-     }
-
-     #agent-form.form-card {
-          grid-template-columns: minmax(0, 1fr);
-          width: 100%;
-          max-width: 100%;
-          padding: 22px 18px 24px;
-          gap: 14px;
-          border-radius: 22px;
-          border-width: 3px;
-          border-top-width: 6px;
-     }
-
-     /* Stack every field cleanly in a single column */
-     #agent-form>.field:nth-of-type(n),
-     #poster-upload-preview-wrap,
-     #thumb-upload-preview-wrap {
-          grid-area: auto;
-     }
-
-     #agent-form>h2 {
-          font-size: 22px;
-          gap: 10px;
-     }
-
-     #agent-form>h2::after {
-          width: 38px;
-          height: 38px;
-          background:
-               linear-gradient(#fff, #fff) center / 16px 4.5px no-repeat,
-               linear-gradient(#fff, #fff) center / 4.5px 16px no-repeat,
-               radial-gradient(circle at 30% 25%, #ff9eb5 0%, #f45e80 55%, #dc3e65 100%);
-     }
-
-     #agent-form>p.sub {
-          font-size: 12.5px;
-          margin: -8px 0 2px;
-          padding-bottom: 12px;
-     }
-
-     /* Prevent iOS auto-zoom on input focus (requires ≥ 16px) */
-     .field select,
-     .field input[type="text"],
-     .field input[type="tel"],
-     .field textarea {
-          font-size: 16px;
-          padding: 12px 14px;
-          border-radius: 14px;
-     }
-
-     .name-row {
-          grid-template-columns: 88px 1fr;
-          gap: 8px;
-     }
-
-     .upload-box .upload-label {
-          padding: 16px 12px;
-          font-size: 13.5px;
-     }
-
-     .preview-wrap img {
-          max-height: 140px;
-     }
-
-     .form-actions .btn-primary {
-          padding: 14px 20px;
-          font-size: 16px;
-     }
-
-     /* Card animation & poster sizing on phones */
-     #card {
-          padding: 22px 20px;
-          gap: 14px;
-          width: 92vw;
-          border-radius: 20px;
-     }
-
-     .cross {
-          width: 56px;
-          height: 56px;
-          background:
-               linear-gradient(#e5484d, #e5484d) center/34px 10px no-repeat,
-               linear-gradient(#e5484d, #e5484d) center/10px 34px no-repeat,
-               #fdeaea;
-     }
-
+     /* Keep the poster properly centered and proportional like desktop */
      #poster {
+          width: min(84vw, 380px);
           height: auto;
-          width: min(88vw, 420px);
-          max-height: 76vh;
-          border-width: 5px;
-          border-radius: 16px;
+          max-height: 68vh;
+          aspect-ratio: 1122 / 1402;
+          object-fit: cover;
+          border-width: 6px;
+          border-radius: 18px;
+          margin-bottom: 58px;
+          /* keeps clear of the bottom bar */
      }
 
-     #customer-greeting {
-          font-size: 18px;
+     /* Fix top curtain valance scaling on narrow screens */
+     .v {
+          height: 36px;
+          border-top-width: 10px;
+          background-size: 32px 100%;
      }
 
-     #agent-credit {
-          font-size: 12px;
-     }
-
-     /* Replay button */
-     #again {
-          top: 14px;
-          right: 12px;
-          font-size: 12px;
-          padding: 7px 14px;
-     }
-
-     /* Agent share bar */
+     /* Keep all 3 buttons in ONE clean horizontal row like laptop */
      #agent-bar {
           bottom: 12px;
-          padding: 8px 12px;
-          gap: 8px;
-          width: 94vw;
-          border-radius: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: calc(100vw - 20px);
+          max-width: 440px;
+          padding: 6px 8px;
+          gap: 6px;
+          flex-wrap: nowrap;
+          justify-content: space-between;
+          border-radius: 50px;
      }
 
      #agent-bar button {
-          flex: 1 1 auto;
-          padding: 10px 12px;
-          font-size: 12.5px;
+          flex: 1;
+          padding: 9px 6px;
+          font-size: 11px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
           text-align: center;
-     }
-
-     /* Toast notification */
-     #toast {
-          width: 90vw;
-          max-width: 360px;
-          text-align: center;
-          font-size: 13px;
-          padding: 10px 18px;
      }
 }
 

@@ -1,0 +1,174 @@
+/* =========================================================
+   RESPONSIVE.CSS — Hospital Background & Mobile Parity
+   Load this file AFTER style.css inside <head>
+   ========================================================= */
+
+/* ---------- Tablet & Small Laptop (≤ 960px) ---------- */
+@media (max-width: 960px) {
+     #bg {
+          position: fixed;
+          inset: 0;
+          width: 100%;
+          height: 100dvh;
+          z-index: 0;
+          object-fit: cover;
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+     }
+
+     #poster {
+          height: min(74dvh, 660px);
+          max-width: 88vw;
+     }
+}
+
+/* ---------- Mobile Portrait (≤ 720px) ---------- */
+@media (max-width: 720px) {
+
+     /* Ensure viewport & body let the fixed hospital theme fill the screen */
+     html,
+     body {
+          width: 100%;
+          height: 100dvh;
+          min-height: 100dvh;
+          overflow: hidden;
+          position: relative;
+     }
+
+     /* Keep the hospital theme background visible behind the poster */
+     #bg {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100dvh;
+          z-index: 0;
+          pointer-events: none;
+          object-fit: cover;
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          background-color: #e8f6f8;
+          /* Fallback hospital wall/grid theme if #bg has no image/SVG */
+          background-image:
+               linear-gradient(#0000 78%, #b9dfe6 78% 79%, #d3ecef 79%),
+               repeating-linear-gradient(90deg, #0000 0 60px, #0b7fa014 60px 61px),
+               repeating-linear-gradient(#f4fcfd 0 60px, #e1f1f4 60px 61px);
+          transform: scale(1.02);
+     }
+
+     /* Larger, centered poster while leaving hospital background visible around it */
+     #poster {
+          position: relative;
+          z-index: 1;
+          width: min(88vw, 440px);
+          height: auto;
+          max-height: 72dvh;
+          aspect-ratio: 1122 / 1402;
+          border-width: 6px;
+          border-radius: 18px;
+          margin-bottom: 62px;
+          /* room for bottom #agent-bar */
+     }
+
+     /* Keep curtains framed neatly over the hospital theme */
+     .c {
+          top: 4dvh;
+          bottom: 9dvh;
+          width: 48%;
+     }
+
+     .l {
+          left: 2%;
+     }
+
+     .r {
+          right: 2%;
+     }
+
+     .v {
+          top: 4dvh;
+          left: 2%;
+          right: 2%;
+          height: 32px;
+          border-top-width: 8px;
+          background-size: 28px 100%;
+     }
+
+     #ecg {
+          left: 2%;
+          width: 96%;
+          bottom: 9dvh;
+          height: 9dvh;
+          z-index: 0;
+     }
+
+     #msg {
+          inset: 4dvh 4% 9dvh 4%;
+     }
+
+     #card {
+          padding: 22px 20px;
+          max-width: 92vw;
+     }
+
+     #again {
+          top: calc(4dvh + 10px);
+          right: calc(2% + 10px);
+          font-size: 12px;
+          padding: 7px 14px;
+     }
+
+     /* Single-row bottom share bar matching laptop */
+     #agent-bar {
+          bottom: 12px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: calc(100vw - 20px);
+          max-width: 460px;
+          padding: 6px 8px;
+          gap: 6px;
+          flex-wrap: nowrap;
+          justify-content: space-between;
+          border-radius: 50px;
+     }
+
+     #agent-bar button {
+          flex: 1;
+          padding: 9px 6px;
+          font-size: 11px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          text-align: center;
+     }
+}
+
+/* ---------- Very Small Phones (≤ 400px) ---------- */
+@media (max-width: 400px) {
+     #poster {
+          width: 90vw;
+          max-height: 68dvh;
+          border-width: 5px;
+     }
+
+     #agent-bar button {
+          font-size: 10.5px;
+          padding: 8px 4px;
+     }
+}
+
+/* ---------- Mobile Landscape ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+     #poster {
+          height: 76dvh;
+          width: auto;
+          margin-bottom: 52px;
+     }
+
+     #agent-bar {
+          bottom: 8px;
+          padding: 6px 10px;
+     }
+}

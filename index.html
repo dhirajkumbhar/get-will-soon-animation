@@ -3,10 +3,10 @@
 
 <head>
      <meta charset="utf-8">
-     <meta name="viewport" content="width=1200" />
      <title>Get Well Soon | Niraj Kumbhar</title>
-
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
      <link rel="stylesheet" href="style.css" />
+     <link rel="stylesheet" href="responsive.css" />
 
 </head>
 
@@ -169,7 +169,7 @@
                reset(); B.className = 'run'; var n = 5;
                (function tick() { if (n) { num.hidden = false; num.textContent = n--; later(tick, 1000) } else { num.hidden = true; B.className = 'run open'; on = true;[800, 1400, 2200, 3200, 4400].forEach(function (t) { later(burst, t) }) } })()
           }
-          go.onclick = function () {start() };
+          go.onclick = function () { start() };
           document.getElementById('again').onclick = start;
           onmousemove = function (e) { document.getElementById('bg').style.transform = 'scale(1.04) translate(' + (.5 - e.clientX / innerWidth) * 24 + 'px,' + (.5 - e.clientY / innerHeight) * 14 + 'px)' };
      </script>

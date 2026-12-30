@@ -61,7 +61,8 @@
           height: 100dvh;
           z-index: 0;
           pointer-events: none;
-          background: url("img/mobile-hospital-bg.png") center bottom / cover no-repeat !important;
+          /* background: url("/assets/img/mobile-hospital-bg.png") center bottom / cover no-repeat !important; */
+          background: url("/assets/img/Bright_Modern_Hospital_Room_Interior.png") center bottom / cover no-repeat !important;
           transform: none !important;
      }
 
@@ -81,9 +82,11 @@
 
      /* Scale desktop-view preview cleanly on portrait phones (width=1200) */
      html.desktop-view #poster {
+          position: relative;
+          top: 8em;
           width: min(84vw, 880px);
-          height: auto;
-          max-height: 78dvh;
+          height: 75em;
+          max-height: 73dvh;
      }
 
      html.desktop-view #agent-bar {

@@ -1,7 +1,8 @@
 /* =========================================================
-   RESPONSIVE.CSS — Mobile Hospital Room Image & Layout
-   Load this file AFTER style.css inside <head>
-   Laptop (> 720px) keeps your original hospital theme.
+   ASSETS/RESPONSIVE.CSS — Mobile & Desktop-View Responsive
+   Load this file AFTER assets/style.css inside <head>
+   Laptop (landscape) keeps desktop-hospital-bg.png
+   Mobile & Mobile "Desktop site" (portrait) use mobile-hospital-bg.png
    ========================================================= */
 
 /* ---------- Tablet & Small Laptop (≤ 960px) ---------- */
@@ -38,35 +39,74 @@
      }
 }
 
-/* ---------- Mobile Portrait (≤ 720px) ---------- */
-@media (max-width: 720px) {
+/* ---------- Portrait Screens: Mobile + Mobile "Desktop Site" ---------- */
+@media (orientation: portrait) {
 
      html,
      body {
           width: 100%;
+          height: 100vh;
           height: 100dvh;
           min-height: 100dvh;
           overflow: hidden;
           position: relative;
      }
 
+     /* Vertical Hospital Room Background Image */
      #bg {
           position: fixed;
           inset: 0;
           width: 100vw;
+          height: 100vh;
           height: 100dvh;
           z-index: 0;
           pointer-events: none;
-          background: url("/assets/img/mobile-hospital-bg.png") center bottom / cover no-repeat !important;
+          background: url("img/mobile-hospital-bg.png") center bottom / cover no-repeat !important;
           transform: none !important;
      }
 
-     #bg>*,
-     #ecg {
-          display: none !important;
+     /* Centered poster positioned neatly over the hospital wall */
+     #poster {
+          position: relative;
+          z-index: 1;
+          width: min(92vw, 480px);
+          height: auto;
+          max-height: 80dvh;
+          aspect-ratio: 1122 / 1402;
+          border-width: 6px;
+          border-radius: 18px;
+          margin-bottom: 10vh;
+          /* sits cleanly above the bottom bar & floor */
      }
 
-     /* Hide floating 3D background shapes on mobile so form stays clean */
+     /* Scale desktop-view preview cleanly on portrait phones (width=1200) */
+     html.desktop-view #poster {
+          width: min(84vw, 880px);
+          height: auto;
+          max-height: 78dvh;
+     }
+
+     html.desktop-view #agent-bar {
+          bottom: 28px;
+          padding: 12px 22px;
+          gap: 14px;
+     }
+
+     html.desktop-view #agent-bar button {
+          font-size: 20px;
+          padding: 14px 24px;
+     }
+
+     html.desktop-view #again {
+          font-size: 20px;
+          padding: 12px 24px;
+     }
+}
+
+/* ---------- Mobile Portrait Layout (≤ 720px) ---------- */
+@media (max-width: 720px) {
+
+     /* Hide floating 3D background shapes so form stays clean */
      .bg-shape {
           display: none;
      }
@@ -88,9 +128,8 @@
           border-top-width: 6px;
      }
 
-     #agent-form>.field:nth-of-type(n),
-     #poster-upload-preview-wrap,
-     #thumb-upload-preview-wrap {
+     #upload-preview-wrap,
+     #thumb-preview-wrap {
           grid-area: auto;
      }
 
@@ -141,19 +180,6 @@
      .form-actions .btn-primary {
           padding: 14px 20px;
           font-size: 16px;
-     }
-
-     
-     #poster {
-          position: relative;
-          z-index: 1;
-          width: min(82vw, 390px);
-          height: auto;
-          max-height: 66dvh;
-          aspect-ratio: 1122 / 1402;
-          border-width: 6px;
-          border-radius: 18px;
-          margin-bottom: 10vh;
      }
 
      /* Curtains framed neatly on mobile */

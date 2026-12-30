@@ -27,22 +27,6 @@ body {
      position: relative;
 }
 
-#bg {
-     position: fixed;
-     top: 0;
-     left: 0;
-     width: 100vw;
-     height: 100dvh;
-     z-index: 0;
-     pointer-events: none;
-     background:
-          linear-gradient(#0000 78%, #b9dfe6 78% 79%, #d3ecef 79%),
-          repeating-linear-gradient(90deg, #0000 0 119px, #0b7fa014 119px 120px),
-          repeating-linear-gradient(#f4fcfd 0 119px, #e1f1f4 119px 120px);
-     transform: scale(1.04);
-     transition: transform 0.4s ease-out;
-}
-
 /* ===== LAPTOP / DESKTOP HORIZONTAL HOSPITAL BACKGROUND ===== */
 #bg {
      position: fixed;
@@ -52,21 +36,9 @@ body {
      height: 100dvh;
      z-index: 0;
      pointer-events: none;
-     background: url("/assets/img/desktop-hospital-bg.png") center / cover no-repeat;
-     transform: none;
-}
-
-/* Junya SVG/grid wall ani floor lines hide kara */
-#bg>*,
-#ecg {
-     display: none;
-}
-
-.unused {
-     background:
-          linear-gradient(#0000 78%, #b9dfe6 78% 79%, #d3ecef 79%),
-          repeating-linear-gradient(90deg, #0000 0 119px, #0b7fa014 119px 120px),
-          repeating-linear-gradient(#f4fcfd 0 119px, #e1f1f4 119px 120px);
+     background: url("img/desktop-hospital-bg.png") center / cover no-repeat;
+     transform: scale(1.04);
+     transition: transform 0.4s ease-out;
 }
 
 
@@ -189,40 +161,6 @@ body {
           linear-gradient(#e5484d, #e5484d) center/44px 14px no-repeat,
           linear-gradient(#e5484d, #e5484d) center/14px 44px no-repeat,
           #fdeaea;
-}
-
-#ecg {
-     position: fixed;
-     left: 0;
-     bottom: 2vh;
-     width: 100%;
-     height: 14vh;
-     z-index: 0;
-     pointer-events: none;
-}
-
-#ecg path {
-     fill: none;
-     stroke: #16a34a;
-     stroke-width: 3;
-     vector-effect: non-scaling-stroke;
-     stroke-dasharray: 12 88;
-     animation: beat 3s linear infinite;
-}
-
-.trace {
-     stroke-dasharray: 30 8;
-     animation: beat 3s linear infinite;
-}
-
-@keyframes beat {
-     from {
-          stroke-dashoffset: 100;
-     }
-
-     to {
-          stroke-dashoffset: 0;
-     }
 }
 
 #msg {
@@ -351,33 +289,6 @@ canvas {
           opacity: .35;
           box-shadow: 0 0 0 12px #0b7fa033;
      }
-}
-
-#hint {
-     position: absolute !important;
-     left: calc(100% - 34px);
-     top: calc(100% - 10px);
-     display: flex;
-     align-items: center;
-     white-space: nowrap;
-     transform-origin: 0 0;
-     transform: rotate(45deg);
-     pointer-events: none;
-}
-
-#hint svg {
-     animation: tap 1s ease-in-out infinite;
-}
-
-@keyframes tap {
-     50% {
-          transform: translate(-6px, -4px) scale(.88);
-     }
-}
-
-#hint b {
-     font-size: 18px;
-     color: #e5484d;
 }
 
 /* ===== AGENT BAR ===== */
@@ -644,41 +555,14 @@ canvas {
      border-bottom: 1px solid rgba(182, 224, 232, 0.65);
 }
 
-/* ===== 2-COLUMN GRID ===== */
-/* Row 1: Customer Name (left) | Agent Name (right) */
-#agent-form>.field:nth-of-type(1) {
-     grid-area: 3 / 1;
-}
-
-#agent-form>.field:nth-of-type(3) {
-     grid-area: 3 / 2;
-}
-
-/* Row 2: Customer WhatsApp Number (left) | Get Well Soon Message (right) */
-#agent-form>.field:nth-of-type(4) {
-     grid-area: 4 / 1;
-}
-
-#agent-form>.field:nth-of-type(2) {
-     grid-area: 4 / 2;
-}
-
-/* Row 3: Upload Poster (left) | Upload Thumbnail (right) */
-#agent-form>.field:nth-of-type(5) {
-     grid-area: 5 / 1;
-}
-
-#agent-form>.field:nth-of-type(6) {
-     grid-area: 5 / 2;
-}
-
 .field {
      display: flex;
      flex-direction: column;
      gap: 7px;
 }
 
-.field label {
+.field label,
+.field .field-label {
      font-size: 13.5px;
      font-weight: 700;
      color: #0b4a5d;
@@ -892,30 +776,6 @@ canvas {
 #agent-credit {
      font-size: 13px;
      font-weight: 600;
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 720px) {
-     .bg-shape {
-          display: none;
-     }
-
-     #agent-form.form-card {
-          grid-template-columns: minmax(0, 1fr);
-          padding: 24px 20px;
-          border-radius: 24px;
-     }
-
-     #agent-form>.field:nth-of-type(n) {
-          grid-area: auto;
-     }
-}
-
-@media (max-width: 600px) {
-     #agent-bar button {
-          padding: 8px 14px;
-          font-size: 12px;
-     }
 }
 
 /* ===== ACCESSIBILITY ===== */

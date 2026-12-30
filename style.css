@@ -1,3 +1,8 @@
+/* =========================================================
+   STYLE.CSS — Get Well Soon Card Generator
+   Clean 3D Soft-Glass Form + Contained Animation Preview
+   ========================================================= */
+
 * {
      box-sizing: border-box;
      margin: 0;
@@ -19,17 +24,19 @@ body {
      background: #e8f6f8;
      color: #0b4a6f;
      font-family: system-ui, sans-serif;
-     display: grid;
-     place-items: center;
+     display: flex;
+     align-items: center;
+     justify-content: center;
 }
 
+/* ===== CONTAINED ANIMATION STAGE ===== */
 #bg {
      position: fixed;
      inset: 0;
      width: 100%;
      height: 100%;
      transform: scale(1.04);
-     transition: transform .4s ease-out;
+     transition: transform 0.4s ease-out;
 }
 
 .unused {
@@ -41,29 +48,33 @@ body {
 
 #poster {
      position: relative;
-     height: min(94vh, 117.5vw);
-     aspect-ratio: 1122/1402;
+     height: min(76vh, 620px);
+     width: auto;
+     max-width: 90vw;
+     aspect-ratio: 1122 / 1402;
      border-radius: 20px;
-     border: 8px solid #fff;
+     border: 6px solid #fff;
      box-shadow: 6px 6px 0 #d5e3e7, 12px 12px 0 #b4c8ce, 30px 40px 60px #06222b88;
+     margin-bottom: 64px;
+     /* keeps clear of the bottom #agent-bar */
      opacity: 0;
-     transform: scale(.7);
+     transform: scale(0.7);
      z-index: 1;
 }
 
 .open #poster {
-     animation: in3 2s .9s cubic-bezier(.2, .85, .25, 1) forwards, sway 7s 2.9s ease-in-out infinite;
+     animation: in3 2s 0.9s cubic-bezier(0.2, 0.85, 0.25, 1) forwards, sway 7s 2.9s ease-in-out infinite;
 }
 
 @keyframes in3 {
      from {
           opacity: 0;
-          transform: perspective(1200px) rotateY(-70deg) scale(.6);
+          transform: perspective(1200px) rotateY(-70deg) scale(0.6);
      }
 
      to {
           opacity: 1;
-          transform: perspective(1200px) rotateY(0) scale(.96);
+          transform: perspective(1200px) rotateY(0) scale(0.96);
      }
 }
 
@@ -72,56 +83,71 @@ body {
      0%,
      100% {
           opacity: 1;
-          transform: perspective(1200px) rotateY(0) scale(.96);
+          transform: perspective(1200px) rotateY(0) scale(0.96);
      }
 
      25% {
           opacity: 1;
-          transform: perspective(1200px) rotateY(5deg) scale(.96);
+          transform: perspective(1200px) rotateY(5deg) scale(0.96);
      }
 
      75% {
           opacity: 1;
-          transform: perspective(1200px) rotateY(-5deg) scale(.96);
+          transform: perspective(1200px) rotateY(-5deg) scale(0.96);
      }
 }
 
+/* Curtains (contained inside preview frame) */
 .c {
      position: fixed;
-     top: 0;
-     bottom: 0;
-     width: 50.5%;
+     top: 6vh;
+     bottom: 10vh;
+     width: 44%;
      z-index: 2;
      background:
           linear-gradient(#0000 14vh, #fff8 14vh 15vh, #0000 15vh),
           repeating-linear-gradient(90deg, #4f9dab 0, #d9f4f7 2.4vw, #8accd6 4vw, #4f9dab 6vw);
      box-shadow: 0 0 50px #06222b99;
-     transition: transform 2.6s cubic-bezier(.7, 0, .25, 1);
+     transition: transform 2.6s cubic-bezier(0.7, 0, 0.25, 1);
 }
 
 .l {
-     left: 0;
+     left: 6%;
      transform-origin: left;
 }
 
 .r {
-     right: 0;
+     right: 6%;
      transform-origin: right;
 }
 
 .open .c {
-     transform: scaleX(.04);
+     transform: scaleX(0.04);
 }
 
 .v {
      position: fixed;
-     top: 0;
-     left: 0;
-     right: 0;
-     height: 5vh;
+     top: 6vh;
+     left: 6%;
+     right: 6%;
+     height: 36px;
      z-index: 3;
-     background: radial-gradient(circle at 50% 100%, #fff 0 6px, #8aa6b3 7px 9px, #0000 10px) 0 0/6vw 100%;
-     border-top: 2vh solid #9fb8c4;
+     background: radial-gradient(circle at 50% 100%, #fff 0 6px, #8aa6b3 7px 9px, #0000 10px) 0 0 / 6vw 100%;
+     border-top: 10px solid #9fb8c4;
+}
+
+#msg {
+     position: fixed;
+     inset: 6vh 6% 10vh 6%;
+     z-index: 4;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     text-align: center;
+     gap: 24px;
+     padding: 20px;
+     transition: opacity 0.6s;
 }
 
 #msg>*:not(svg) {
@@ -138,13 +164,14 @@ body {
      background: #fffffff2;
      border-top: 8px solid #0b7fa0;
      border-radius: 24px;
-     padding: 28px 36px;
+     padding: 22px 28px;
+     max-width: 460px;
+     width: 100%;
      display: flex;
      flex-direction: column;
      align-items: center;
      gap: 18px;
      box-shadow: 0 10px 0 #b9d5dc, 0 35px 60px #0b4a6f66;
-     max-width: 100%;
 }
 
 .cross {
@@ -152,17 +179,17 @@ body {
      height: 72px;
      border-radius: 50%;
      background:
-          linear-gradient(#e5484d, #e5484d) center/44px 14px no-repeat,
-          linear-gradient(#e5484d, #e5484d) center/14px 44px no-repeat,
+          linear-gradient(#e5484d, #e5484d) center / 44px 14px no-repeat,
+          linear-gradient(#e5484d, #e5484d) center / 14px 44px no-repeat,
           #fdeaea;
 }
 
 #ecg {
      position: fixed;
-     left: 0;
-     bottom: 2vh;
-     width: 100%;
-     height: 14vh;
+     left: 6%;
+     bottom: 10vh;
+     width: 88%;
+     height: 10vh;
      z-index: 0;
      pointer-events: none;
 }
@@ -189,20 +216,6 @@ body {
      to {
           stroke-dashoffset: 0;
      }
-}
-
-#msg {
-     position: fixed;
-     inset: 0;
-     z-index: 4;
-     display: flex;
-     flex-direction: column;
-     align-items: center;
-     justify-content: center;
-     text-align: center;
-     gap: 24px;
-     padding: 20px;
-     transition: opacity .6s;
 }
 
 h1 {
@@ -234,7 +247,7 @@ button:focus-visible {
 @keyframes pulse {
      from {
           transform: scale(1.25);
-          opacity: .4;
+          opacity: 0.4;
      }
 
      40% {
@@ -242,7 +255,7 @@ button:focus-visible {
      }
 
      to {
-          transform: scale(.9);
+          transform: scale(0.9);
      }
 }
 
@@ -289,13 +302,13 @@ canvas {
 
 .open .p {
      opacity: 1;
-     transition: opacity .3s 1s;
+     transition: opacity 0.3s 1s;
 }
 
 #again {
      position: fixed;
-     top: 11vh;
-     right: 14px;
+     top: calc(6vh + 12px);
+     right: calc(6% + 12px);
      z-index: 6;
      opacity: 0;
      pointer-events: none;
@@ -304,7 +317,7 @@ canvas {
 }
 
 .open #again {
-     opacity: .75;
+     opacity: 0.75;
      pointer-events: auto;
 }
 
@@ -314,7 +327,7 @@ canvas {
 
 @keyframes blink {
      50% {
-          opacity: .35;
+          opacity: 0.35;
           box-shadow: 0 0 0 12px #0b7fa033;
      }
 }
@@ -337,7 +350,7 @@ canvas {
 
 @keyframes tap {
      50% {
-          transform: translate(-6px, -4px) scale(.88);
+          transform: translate(-6px, -4px) scale(0.88);
      }
 }
 
@@ -346,7 +359,18 @@ canvas {
      color: #e5484d;
 }
 
-/* ===== AGENT BAR ===== */
+#customer-greeting {
+     font-size: 22px;
+     font-weight: 700;
+     color: #0b7fa0;
+}
+
+#agent-credit {
+     font-size: 13px;
+     font-weight: 600;
+}
+
+/* ===== AGENT SHARE BAR ===== */
 #agent-bar {
      position: fixed;
      bottom: 16px;
@@ -362,7 +386,7 @@ canvas {
      align-items: center;
      gap: 10px;
      box-shadow: 0 10px 30px #0b4a6f44;
-     flex-wrap: wrap;
+     flex-wrap: nowrap;
      justify-content: center;
      max-width: 94vw;
 }
@@ -457,7 +481,7 @@ canvas {
      display: none;
 }
 
-/* ===== FLOATING 3D SHAPES ===== */
+/* Floating 3D background shapes */
 .bg-shape {
      position: fixed;
      pointer-events: none;
@@ -533,7 +557,7 @@ canvas {
      box-shadow: 0 -10px 40px rgba(255, 150, 188, 0.22);
 }
 
-/* ===== MAIN 3D GLASS CARD ===== */
+/* Main 3D glass card */
 #agent-form.form-card {
      position: relative;
      z-index: 1;
@@ -584,7 +608,7 @@ canvas {
      letter-spacing: -0.01em;
 }
 
-/* Glossy 3D pink + button in header */
+/* Glossy 3D pink + icon in header */
 #agent-form>h2::after {
      content: "";
      margin-left: auto;
@@ -610,33 +634,37 @@ canvas {
      border-bottom: 1px solid rgba(182, 224, 232, 0.65);
 }
 
-/* ===== 2-COLUMN GRID ===== */
-/* Row 1: Customer Name (left) | Agent Name (right) */
+/* 2-Column Grid Placement */
 #agent-form>.field:nth-of-type(1) {
      grid-area: 3 / 1;
 }
 
+/* Customer Name (left) */
 #agent-form>.field:nth-of-type(3) {
      grid-area: 3 / 2;
 }
 
-/* Row 2: Customer WhatsApp Number (left) | Get Well Soon Message (right) */
+/* Agent Name (right) */
 #agent-form>.field:nth-of-type(4) {
      grid-area: 4 / 1;
 }
 
+/* WhatsApp Number (left) */
 #agent-form>.field:nth-of-type(2) {
      grid-area: 4 / 2;
 }
 
-/* Row 3: Upload Poster (left) | Upload Thumbnail (right) */
+/* Get Well Soon Message (right) */
 #agent-form>.field:nth-of-type(5) {
      grid-area: 5 / 1;
 }
 
+/* Upload Poster (left) */
 #agent-form>.field:nth-of-type(6) {
      grid-area: 5 / 2;
 }
+
+/* Upload Thumbnail (right) */
 
 .field {
      display: flex;
@@ -650,7 +678,7 @@ canvas {
      color: #0b4a5d;
 }
 
-/* Prefix + Name row */
+/* Prefix dropdown + Name input in a single 2-column row */
 .name-row {
      display: grid;
      grid-template-columns: 96px 1fr;
@@ -664,7 +692,7 @@ canvas {
      margin: 0;
 }
 
-/* ===== 3D RECESSED PILL INPUTS ===== */
+/* Recessed 3D pill inputs */
 .field select,
 .field input[type="text"],
 .field input[type="tel"],
@@ -700,7 +728,7 @@ canvas {
      resize: vertical;
 }
 
-/* ===== DASHED 3D UPLOAD BOXES ===== */
+/* Dashed 3D upload boxes */
 .upload-box {
      padding: 0;
      border: 2px dashed #5ec2d1;
@@ -810,7 +838,7 @@ canvas {
      background: #fbd5d5;
 }
 
-/* ===== GLOSSY 3D TEAL SUBMIT BUTTON ===== */
+/* Glossy 3D teal submit button */
 .form-actions {
      display: flex;
      gap: 10px;
@@ -847,41 +875,6 @@ canvas {
 .btn-primary:active,
 .form-actions .btn-primary:active {
      transform: translateY(0);
-}
-
-#customer-greeting {
-     font-size: 22px;
-     font-weight: 700;
-     color: #0b7fa0;
-}
-
-#agent-credit {
-     font-size: 13px;
-     font-weight: 600;
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 720px) {
-     .bg-shape {
-          display: none;
-     }
-
-     #agent-form.form-card {
-          grid-template-columns: minmax(0, 1fr);
-          padding: 24px 20px;
-          border-radius: 24px;
-     }
-
-     #agent-form>.field:nth-of-type(n) {
-          grid-area: auto;
-     }
-}
-
-@media (max-width: 600px) {
-     #agent-bar button {
-          padding: 8px 14px;
-          font-size: 12px;
-     }
 }
 
 /* ===== ACCESSIBILITY ===== */

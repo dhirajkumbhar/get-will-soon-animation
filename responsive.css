@@ -1,20 +1,35 @@
 /* =========================================================
-   RESPONSIVE.CSS — Hospital Background & Mobile Parity
+   RESPONSIVE.CSS — Mobile Theme & Layout Breakpoints
    Load this file AFTER style.css inside <head>
+   Laptop (> 720px) keeps your original hospital theme.
    ========================================================= */
 
 /* ---------- Tablet & Small Laptop (≤ 960px) ---------- */
 @media (max-width: 960px) {
-     #bg {
-          position: fixed;
-          inset: 0;
-          width: 100%;
-          height: 100dvh;
-          z-index: 0;
-          object-fit: cover;
-          background-size: cover;
-          background-position: center;
-          background-repeat: no-repeat;
+     #agent-form.form-card {
+          max-width: 94vw;
+          padding: 30px 28px 32px;
+          gap: 18px 22px;
+     }
+
+     #agent-form>h2 {
+          font-size: 28px;
+     }
+
+     .shape-heart-plus {
+          width: 78px;
+          height: 78px;
+          left: 1.5%;
+     }
+
+     .shape-heart-plus span {
+          font-size: 46px;
+     }
+
+     .shape-orb-blue,
+     .shape-orb-pink {
+          width: 60px;
+          height: 60px;
      }
 
      #poster {
@@ -26,7 +41,6 @@
 /* ---------- Mobile Portrait (≤ 720px) ---------- */
 @media (max-width: 720px) {
 
-     /* Ensure viewport & body let the fixed hospital theme fill the screen */
      html,
      body {
           width: 100%;
@@ -36,29 +50,105 @@
           position: relative;
      }
 
-     /* Keep the hospital theme background visible behind the poster */
+     /* Custom Mobile Wellness Glow Theme (matches 3D form) */
      #bg {
           position: fixed;
-          top: 0;
-          left: 0;
+          inset: 0;
           width: 100vw;
           height: 100dvh;
           z-index: 0;
           pointer-events: none;
-          object-fit: cover;
-          background-size: cover;
-          background-position: center;
-          background-repeat: no-repeat;
-          background-color: #e8f6f8;
-          /* Fallback hospital wall/grid theme if #bg has no image/SVG */
-          background-image:
-               linear-gradient(#0000 78%, #b9dfe6 78% 79%, #d3ecef 79%),
-               repeating-linear-gradient(90deg, #0000 0 60px, #0b7fa014 60px 61px),
-               repeating-linear-gradient(#f4fcfd 0 60px, #e1f1f4 60px 61px);
-          transform: scale(1.02);
+          background:
+               radial-gradient(circle at 18% 18%, #a6edf5 0%, transparent 48%),
+               radial-gradient(circle at 85% 22%, #ffd4e5 0%, transparent 45%),
+               radial-gradient(circle at 50% 90%, #d4f5ee 0%, transparent 50%),
+               linear-gradient(160deg, #e0f7fa 0%, #ffffff 52%, #ffe8f1 100%);
      }
 
-     /* Larger, centered poster while leaving hospital background visible around it */
+     /* Hide desktop SVG hospital elements on mobile for a clean look */
+     #bg>*,
+     #ecg {
+          display: none;
+     }
+
+     /* Hide floating 3D background shapes on mobile so form stays clean */
+     .bg-shape {
+          display: none;
+     }
+
+     /* Form overlay & single-column mobile layout */
+     #agent-form-wrap {
+          padding: 14px 12px 28px;
+          align-items: flex-start;
+     }
+
+     #agent-form.form-card {
+          grid-template-columns: minmax(0, 1fr);
+          width: 100%;
+          max-width: 100%;
+          padding: 22px 18px 24px;
+          gap: 14px;
+          border-radius: 22px;
+          border-width: 3px;
+          border-top-width: 6px;
+     }
+
+     #agent-form>.field:nth-of-type(n),
+     #poster-upload-preview-wrap,
+     #thumb-upload-preview-wrap {
+          grid-area: auto;
+     }
+
+     #agent-form>h2 {
+          font-size: 22px;
+          gap: 10px;
+     }
+
+     #agent-form>h2::after {
+          width: 38px;
+          height: 38px;
+          background:
+               linear-gradient(#fff, #fff) center / 16px 4.5px no-repeat,
+               linear-gradient(#fff, #fff) center / 4.5px 16px no-repeat,
+               radial-gradient(circle at 30% 25%, #ff9eb5 0%, #f45e80 55%, #dc3e65 100%);
+     }
+
+     #agent-form>p.sub {
+          font-size: 12.5px;
+          margin: -8px 0 2px;
+          padding-bottom: 12px;
+     }
+
+     /* Prevent iOS auto-zoom on input focus (requires ≥ 16px) */
+     .field select,
+     .field input[type="text"],
+     .field input[type="tel"],
+     .field textarea {
+          font-size: 16px;
+          padding: 12px 14px;
+          border-radius: 14px;
+     }
+
+     .name-row {
+          grid-template-columns: 88px 1fr;
+          gap: 8px;
+     }
+
+     .upload-box .upload-label {
+          padding: 16px 12px;
+          font-size: 13.5px;
+     }
+
+     .preview-wrap img {
+          max-height: 140px;
+     }
+
+     .form-actions .btn-primary {
+          padding: 14px 20px;
+          font-size: 16px;
+     }
+
+     /* Larger, centered poster over the mobile wellness theme */
      #poster {
           position: relative;
           z-index: 1;
@@ -72,7 +162,7 @@
           /* room for bottom #agent-bar */
      }
 
-     /* Keep curtains framed neatly over the hospital theme */
+     /* Curtains framed neatly on mobile */
      .c {
           top: 4dvh;
           bottom: 9dvh;
@@ -96,21 +186,33 @@
           background-size: 28px 100%;
      }
 
-     #ecg {
-          left: 2%;
-          width: 96%;
-          bottom: 9dvh;
-          height: 9dvh;
-          z-index: 0;
-     }
-
      #msg {
           inset: 4dvh 4% 9dvh 4%;
      }
 
      #card {
           padding: 22px 20px;
+          gap: 14px;
+          width: 92vw;
           max-width: 92vw;
+          border-radius: 20px;
+     }
+
+     .cross {
+          width: 56px;
+          height: 56px;
+          background:
+               linear-gradient(#e5484d, #e5484d) center / 34px 10px no-repeat,
+               linear-gradient(#e5484d, #e5484d) center / 10px 34px no-repeat,
+               #fdeaea;
+     }
+
+     #customer-greeting {
+          font-size: 18px;
+     }
+
+     #agent-credit {
+          font-size: 12px;
      }
 
      #again {
@@ -143,10 +245,32 @@
           text-overflow: ellipsis;
           text-align: center;
      }
+
+     /* Toast notification */
+     #toast {
+          width: 90vw;
+          max-width: 360px;
+          text-align: center;
+          font-size: 13px;
+          padding: 10px 18px;
+     }
 }
 
 /* ---------- Very Small Phones (≤ 400px) ---------- */
 @media (max-width: 400px) {
+     #agent-form.form-card {
+          padding: 18px 14px 20px;
+     }
+
+     #agent-form>h2 {
+          font-size: 19px;
+     }
+
+     .name-row {
+          grid-template-columns: 78px 1fr;
+          gap: 6px;
+     }
+
      #poster {
           width: 90vw;
           max-height: 68dvh;
@@ -159,7 +283,7 @@
      }
 }
 
-/* ---------- Mobile Landscape ---------- */
+/* ---------- Mobile Landscape (short screens) ---------- */
 @media (max-height: 520px) and (orientation: landscape) {
      #poster {
           height: 76dvh;
@@ -170,5 +294,10 @@
      #agent-bar {
           bottom: 8px;
           padding: 6px 10px;
+     }
+
+     #card {
+          padding: 16px 22px;
+          gap: 10px;
      }
 }

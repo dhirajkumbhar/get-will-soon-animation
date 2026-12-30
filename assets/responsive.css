@@ -1,5 +1,5 @@
 /* =========================================================
-   RESPONSIVE.CSS — Mobile Theme & Layout Breakpoints
+   RESPONSIVE.CSS — Mobile Hospital Room Image & Layout
    Load this file AFTER style.css inside <head>
    Laptop (> 720px) keeps your original hospital theme.
    ========================================================= */
@@ -50,7 +50,7 @@
           position: relative;
      }
 
-     /* Custom Mobile Wellness Glow Theme (matches 3D form) */
+     /* Vertical Hospital Room Background Image for Mobile */
      #bg {
           position: fixed;
           inset: 0;
@@ -58,14 +58,11 @@
           height: 100dvh;
           z-index: 0;
           pointer-events: none;
-          background:
-               radial-gradient(circle at 18% 18%, #a6edf5 0%, transparent 48%),
-               radial-gradient(circle at 85% 22%, #ffd4e5 0%, transparent 45%),
-               radial-gradient(circle at 50% 90%, #d4f5ee 0%, transparent 50%),
-               linear-gradient(160deg, #e0f7fa 0%, #ffffff 52%, #ffe8f1 100%);
+          background: url("/assets/img/mobile-hospital-bg.jpg.png") center bottom / cover no-repeat;
+          transform: none;
      }
 
-     /* Hide desktop SVG hospital elements on mobile for a clean look */
+     /* Hide desktop SVG hospital elements so only this clean image shows */
      #bg>*,
      #ecg {
           display: none;
@@ -148,18 +145,18 @@
           font-size: 16px;
      }
 
-     /* Larger, centered poster over the mobile wellness theme */
+     /* Centered poster positioned neatly over the hospital wall area */
      #poster {
           position: relative;
           z-index: 1;
-          width: min(88vw, 440px);
+          width: min(82vw, 390px);
           height: auto;
-          max-height: 72dvh;
+          max-height: 66dvh;
           aspect-ratio: 1122 / 1402;
           border-width: 6px;
           border-radius: 18px;
-          margin-bottom: 62px;
-          /* room for bottom #agent-bar */
+          margin-bottom: 10vh;
+          /* sits cleanly above the bottom bar & floor */
      }
 
      /* Curtains framed neatly on mobile */
@@ -272,8 +269,8 @@
      }
 
      #poster {
-          width: 90vw;
-          max-height: 68dvh;
+          width: 86vw;
+          max-height: 62dvh;
           border-width: 5px;
      }
 

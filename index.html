@@ -17,25 +17,41 @@
      <div class="c r"></div>
      <div class="v"></div>
 
+     <!-- ===== GET WELL SOON CARD OVERLAY ===== -->
      <div id="msg">
           <div id="card">
-               <div class="cross"></div>
-               <h1>Get Well Soon</h1>
+               <div class="card-header-ecg">
+                    <span class="ecg-line"></span>
+                    <span class="heart-badge">✚</span>
+                    <span class="ecg-line"></span>
+               </div>
+
+               <h1 class="card-title">
+                    <span class="title-main">Get Well</span>
+                    <span class="title-sub">Soon</span>
+                    <span class="title-wishes">Wishes</span>
+               </h1>
+
                <div id="customer-greeting"></div>
-               <p id="custom-note">Wishing you a speedy recovery</p>
+               <p id="custom-note">Wishing you a speedy recovery and good health!</p>
+
+               <div class="card-divider"><span>♥</span></div>
                <p id="agent-credit"></p>
+
                <div id="num" hidden></div>
-               <span id="gw"><button id="go" type="button">Open your wishes</button></span>
+               <span id="gw">
+                    <button id="go">Open your wishes <span class="btn-arrow">›</span></button>
+               </span>
           </div>
      </div>
 
      <div class="p a">🩺</div>
      <div class="p b">💐</div>
-     <canvas aria-hidden="true"></canvas>
-     <button id="again" type="button">Replay</button>
+     <canvas></canvas>
+     <button id="again">Replay</button>
 
      <!-- Toast -->
-     <div id="toast" role="status" aria-live="polite">Link copied!</div>
+     <div id="toast">Link copied!</div>
 
      <!-- ===== AGENT FORM ===== -->
      <div id="agent-form-wrap">
@@ -65,6 +81,12 @@
                </div>
 
                <div class="field">
+                    <label for="f-msg">Get Well Soon Message</label>
+                    <textarea id="f-msg"
+                         placeholder="Wishing you a speedy recovery and good health!">Wishing you a speedy recovery and good health!</textarea>
+               </div>
+
+               <div class="field">
                     <label for="f-agent">Agent Name *</label>
                     <input id="f-agent" type="text" value="Sudhakar Kumbhar" required>
                </div>
@@ -75,13 +97,7 @@
                </div>
 
                <div class="field">
-                    <label for="f-msg">Get Well Soon Message</label>
-                    <textarea id="f-msg"
-                         placeholder="Wishing you a speedy recovery and good health!">Wishing you a speedy recovery and good health!</textarea>
-               </div>
-
-               <div class="field">
-                    <span class="field-label">Upload Poster Image (Original HD)</span>
+                    <label>Upload Poster Image (Original HD)</label>
                     <div class="upload-box">
                          <label class="upload-label" for="f-poster-file">
                               📤 Click to upload poster
@@ -98,7 +114,7 @@
                </div>
 
                <div class="field">
-                    <span class="field-label">Upload Thumbnail Image (for WhatsApp link preview)</span>
+                    <label>Upload Thumbnail Image (for WhatsApp link preview)</label>
                     <div class="upload-box">
                          <label class="upload-label" for="f-thumb-file">
                               🖼️ Click to upload thumbnail

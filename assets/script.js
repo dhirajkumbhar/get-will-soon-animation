@@ -36,14 +36,21 @@
   }
 
   function addParticle(px, py, vx, vy, isFloatingIcon) {
+    const isPortrait = window.matchMedia("(orientation: portrait)").matches;
+    const isLaptop = !isPortrait && window.innerWidth >= 900;
+
+    // Larger floating shapes only on laptop/desktop (30px–50px)
+    // Mobile stays at 26px–42px
+    const iconSize = isLaptop ? rand(30, 50) : rand(26, 42);
+
     particles.push({
       x: px,
       y: py,
       vx,
       vy,
       h: Boolean(isFloatingIcon),
-      s: isFloatingIcon ? rand(16, 30) : rand(7, 13),
-      c: COLORS[(rand(0, COLORS.length) | 0)],
+      s: isFloatingIcon ? iconSize : rand(7, 13),
+      c: COLORS[rand(0, COLORS.length) | 0],
       a: rand(0, 6),
       va: rand(-0.2, 0.2),
     });
@@ -79,11 +86,15 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (confettiActive && !reducedMotion && Math.random() < 0.06) {
+      const isPortrait = window.matchMedia("(orientation: portrait)").matches;
+      // Faster upward speed on mobile (-3 to -6) vs. laptop (-1 to -2.5)
+      const floatSpeed = isPortrait ? -rand(3, 6) : -rand(1, 2.5);
+
       addParticle(
         rand(0, window.innerWidth),
         window.innerHeight + 30,
         rand(-0.5, 0.5),
-        -rand(1, 2.5),
+        floatSpeed,
         true,
       );
     }
@@ -191,11 +202,10 @@
   const posterImg = document.getElementById("poster");
   if (!posterImg) return;
 
-  const DEFAULT_POSTER_SRC = posterImg.getAttribute("src");
+  const DEFAULT_POSTER_SRC = posterImg.getAttribute("src") || "";
   const DEFAULT_MSG = "Wishing you a speedy recovery and good health!";
-  const DEFAULT_AGENT = "Niraj Kumbhar";
+  const DEFAULT_AGENT = "Sudhakar Kumbhar";
 
-  // ----- Viewport Switching Helpers -----
   const viewportMeta =
     document.getElementById("viewport-meta") ||
     document.querySelector('meta[name="viewport"]');
@@ -289,12 +299,17 @@
   }
 
   async function uploadToImgBB(file, el, onSuccess) {
+    const uploadBox = el ? el.previousElementSibling : null;
+
     if (!IMGBB_API_KEY || IMGBB_API_KEY === "YOUR_IMGBB_API_KEY_HERE") {
       setStatus(el, "Add your free IMGBB_API_KEY in the code first.", "err");
       return;
     }
 
-    setStatus(el, "Uploading original HD image...", "");
+    setStatus(el, "Uploading original HD image...", "loading");
+    if (uploadBox && uploadBox.classList.contains("upload-box")) {
+      uploadBox.classList.add("uploading");
+    }
     activeUploads += 1;
     submitBtn.disabled = true;
 
@@ -319,6 +334,9 @@
     } catch {
       setStatus(el, "Network error while uploading image.", "err");
     } finally {
+      if (uploadBox && uploadBox.classList.contains("upload-box")) {
+        uploadBox.classList.remove("uploading");
+      }
       activeUploads = Math.max(0, activeUploads - 1);
       submitBtn.disabled = activeUploads > 0;
     }
@@ -379,11 +397,7 @@
         canvasCtx.drawImage(img, 0, 0, width, height);
         URL.revokeObjectURL(objectUrl);
 
-        canvasEl.toBlob(
-          (blob) => resolve(blob || file),
-          "image/jpeg",
-          quality,
-        );
+        canvasEl.toBlob((blob) => resolve(blob || file), "image/jpeg", quality);
       };
       img.onerror = () => {
         URL.revokeObjectURL(objectUrl);
@@ -406,7 +420,7 @@
     thumbPreviewImg.src = localThumbPreviewUrl;
     thumbPreviewWrap.classList.add("show");
     hostedThumbUrl = "";
-    setStatus(thumbStatusEl, "Optimizing thumbnail...", "");
+    setStatus(thumbStatusEl, "Optimizing thumbnail...", "loading");
     const fastThumb = await compressThumbnail(file);
     uploadToImgBB(fastThumb, thumbStatusEl, (url) => {
       hostedThumbUrl = url;
@@ -453,7 +467,6 @@
     return url.toString();
   }
 
-  // Load card details when customer opens the link
   const params = new URLSearchParams(window.location.search);
   const isSharedCard =
     params.has("name") ||
@@ -474,12 +487,11 @@
     });
     formWrap.classList.add("hidden");
     agentBar.classList.remove("show");
-    setDesktopViewport(); // open shared card animation in desktop view
+    setDesktopViewport();
   } else {
-    setMobileViewport(); // keep form in mobile view
+    setMobileViewport();
   }
 
-  // Submit form & generate short Redis link
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const rawPhone = document
@@ -500,7 +512,7 @@
     };
 
     applyDetails(payload);
-    setDesktopViewport(); // switch to desktop view for animation preview
+    setDesktopViewport();
     formWrap.classList.add("hidden");
     agentBar.classList.add("show");
     shortShareUrl = "";
@@ -536,9 +548,11 @@
   });
 
   document.getElementById("btn-edit").addEventListener("click", () => {
-    setMobileViewport(); // switch back to mobile view for editing the form
+    resetAnimation();
+    setMobileViewport();
     agentBar.classList.remove("show");
     formWrap.classList.remove("hidden");
+    formWrap.scrollTop = 0;
   });
 
   function fallbackCopy(text) {

@@ -1,8 +1,6 @@
 /* =========================================================
    ASSETS/RESPONSIVE.CSS — Mobile & Desktop-View Responsive
    Load this file AFTER assets/style.css inside <head>
-   Laptop (landscape) keeps desktop-hospital-bg.png
-   Mobile & Mobile "Desktop site" (portrait) use mobile-hospital-bg.png
    ========================================================= */
 
 /* ---------- Tablet & Small Laptop (≤ 960px) ---------- */
@@ -18,13 +16,12 @@
      }
 
      .shape-heart-plus {
-          width: 78px;
-          height: 78px;
-          left: 1.5%;
+          width: 110px;
+          height: 110px;
      }
 
      .shape-heart-plus span {
-          font-size: 46px;
+          font-size: 58px;
      }
 
      .shape-orb-blue,
@@ -52,7 +49,6 @@
           position: relative;
      }
 
-     /* Vertical Hospital Room Background Image */
      #bg {
           position: fixed;
           inset: 0;
@@ -61,12 +57,10 @@
           height: 100dvh;
           z-index: 0;
           pointer-events: none;
-          /* background: url("/assets/img/mobile-hospital-bg.png") center bottom / cover no-repeat !important; */
           background: url("/assets/img/Bright_Modern_Hospital_Room_Interior.png") center bottom / cover no-repeat !important;
           transform: none !important;
      }
 
-     /* Centered poster positioned neatly over the hospital wall */
      #poster {
           position: relative;
           z-index: 1;
@@ -77,16 +71,18 @@
           border-width: 6px;
           border-radius: 18px;
           margin-bottom: 10vh;
-          /* sits cleanly above the bottom bar & floor */
      }
 
-     /* Scale desktop-view preview cleanly on portrait phones (width=1200) */
      html.desktop-view #poster {
           position: relative;
-          top: 8em;
-          width: min(84vw, 880px);
-          height: 75em;
+          top: 10em;
+          width: min(84vw, 900px);
+          height: 70em;
           max-height: 73dvh;
+     }
+
+     .p {
+          font-size: clamp(60px, 13vw, 160px);
      }
 
      html.desktop-view #agent-bar {
@@ -108,15 +104,12 @@
 
 /* ---------- Mobile Portrait Layout (≤ 720px) ---------- */
 @media (max-width: 720px) {
-
-     /* Hide floating 3D background shapes so form stays clean */
      .bg-shape {
           display: none;
      }
 
-     /* Form overlay & single-column mobile layout */
      #agent-form-wrap {
-          padding: 14px 12px 28px;
+          padding: 14px 12px 36px;
           align-items: flex-start;
      }
 
@@ -156,7 +149,6 @@
           padding-bottom: 12px;
      }
 
-     /* Prevent iOS auto-zoom on input focus (requires ≥ 16px) */
      .field select,
      .field input[type="text"],
      .field input[type="tel"],
@@ -185,7 +177,6 @@
           font-size: 16px;
      }
 
-     /* Curtains framed neatly on mobile */
      .c {
           top: 4dvh;
           bottom: 9dvh;
@@ -214,28 +205,22 @@
      }
 
      #card {
-          padding: 22px 20px;
-          gap: 14px;
+          padding: 24px 18px;
+          gap: 8px;
           width: 92vw;
           max-width: 92vw;
-          border-radius: 20px;
+          border-radius: 22px;
      }
 
-     .cross {
-          width: 56px;
-          height: 56px;
-          background:
-               linear-gradient(#e5484d, #e5484d) center / 34px 10px no-repeat,
-               linear-gradient(#e5484d, #e5484d) center / 10px 34px no-repeat,
-               #fdeaea;
+     .heart-badge {
+          width: 46px;
+          height: 46px;
+          font-size: 22px;
      }
 
-     #customer-greeting {
-          font-size: 18px;
-     }
-
-     #agent-credit {
-          font-size: 12px;
+     #go {
+          padding: 12px 26px;
+          font-size: 16px;
      }
 
      #again {
@@ -245,7 +230,6 @@
           padding: 7px 14px;
      }
 
-     /* Single-row bottom share bar matching laptop */
      #agent-bar {
           bottom: 12px;
           left: 50%;
@@ -269,7 +253,6 @@
           text-align: center;
      }
 
-     /* Toast notification */
      #toast {
           width: 90vw;
           max-width: 360px;
@@ -321,6 +304,6 @@
 
      #card {
           padding: 16px 22px;
-          gap: 10px;
+          gap: 6px;
      }
 }

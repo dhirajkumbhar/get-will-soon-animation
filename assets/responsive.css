@@ -50,7 +50,6 @@
           position: relative;
      }
 
-     /* Vertical Hospital Room Background Image for Mobile */
      #bg {
           position: fixed;
           inset: 0;
@@ -58,14 +57,13 @@
           height: 100dvh;
           z-index: 0;
           pointer-events: none;
-          background: url("/assets/img/mobile-hospital-bg.jpg.png") center bottom / cover no-repeat;
-          transform: none;
+          background: url("/assets/img/mobile-hospital-bg.png") center bottom / cover no-repeat !important;
+          transform: none !important;
      }
 
-     /* Hide desktop SVG hospital elements so only this clean image shows */
      #bg>*,
      #ecg {
-          display: none;
+          display: none !important;
      }
 
      /* Hide floating 3D background shapes on mobile so form stays clean */
@@ -145,7 +143,7 @@
           font-size: 16px;
      }
 
-     /* Centered poster positioned neatly over the hospital wall area */
+     
      #poster {
           position: relative;
           z-index: 1;
@@ -156,7 +154,6 @@
           border-width: 6px;
           border-radius: 18px;
           margin-bottom: 10vh;
-          /* sits cleanly above the bottom bar & floor */
      }
 
      /* Curtains framed neatly on mobile */

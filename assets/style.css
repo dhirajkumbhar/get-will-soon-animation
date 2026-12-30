@@ -43,18 +43,23 @@ body {
      transition: transform 0.4s ease-out;
 }
 
+/* ===== LAPTOP / DESKTOP HORIZONTAL HOSPITAL BACKGROUND ===== */
 #bg {
      position: fixed;
      inset: 0;
-     width: 100%;
+     width: 100vw;
+     height: 100vh;
      height: 100dvh;
      z-index: 0;
      pointer-events: none;
-     background-size: cover;
-     background-position: center;
-     background-repeat: no-repeat;
-     transform: scale(1.04);
-     transition: transform 0.4s ease-out;
+     background: url("/assets/img/desktop-hospital-bg.png") center / cover no-repeat;
+     transform: none;
+}
+
+/* Junya SVG/grid wall ani floor lines hide kara */
+#bg>*,
+#ecg {
+     display: none;
 }
 
 .unused {

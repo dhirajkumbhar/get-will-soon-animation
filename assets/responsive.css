@@ -3,31 +3,47 @@
    Load this file AFTER assets/style.css inside <head>
    ========================================================= */
 
+/* ---------- Wide Laptops & Medium Screens (≤ 1200px) ---------- */
+@media (max-width: 1200px) {
+     #agent-form-wrap {
+          justify-content: flex-end;
+          padding: 20px 6vw 32px 24px;
+     }
+
+     #agent-form.form-card {
+          max-width: 720px;
+          padding: 24px 26px 26px;
+          gap: 14px 20px;
+     }
+
+     .card-content-right {
+          width: min(60vw, 600px);
+          margin-right: 1vw;
+     }
+}
+
 /* ---------- Tablet & Small Laptop (≤ 960px) ---------- */
 @media (max-width: 960px) {
+     #agent-form-wrap {
+          justify-content: center;
+          padding: 20px 18px 36px;
+     }
+
      #agent-form.form-card {
-          max-width: 94vw;
-          padding: 30px 28px 32px;
-          gap: 18px 22px;
+          max-width: 92vw;
+          margin: 0 auto;
+          padding: 24px 22px 26px;
+          gap: 14px 18px;
      }
 
-     #agent-form>h2 {
-          font-size: 28px;
+     .header-text h2 {
+          font-size: 24px;
      }
 
-     .shape-heart-plus {
-          width: 110px;
-          height: 110px;
-     }
-
-     .shape-heart-plus span {
-          font-size: 58px;
-     }
-
-     .shape-orb-blue,
-     .shape-orb-pink {
-          width: 60px;
-          height: 60px;
+     .header-icon-box,
+     .header-plus-btn {
+          width: 48px;
+          height: 48px;
      }
 
      #poster {
@@ -57,7 +73,7 @@
           height: 100dvh;
           z-index: 0;
           pointer-events: none;
-          background: url("/assets/img/Bright_Modern_Hospital_Room_Interior.png") center bottom / cover no-repeat !important;
+          background: #e8f6f8 url("/assets/img/mob/mob_poster_bg.png") center bottom / cover no-repeat !important;
           transform: none !important;
      }
 
@@ -71,6 +87,120 @@
           border-width: 6px;
           border-radius: 18px;
           margin-bottom: 10vh;
+     }
+
+     /* ===== MOBILE "DESKTOP SITE" VIEW: LARGER, CENTERED 2-COLUMN FORM ===== */
+     html.desktop-view #agent-form-wrap {
+          justify-content: center;
+          align-items: center;
+          padding: 28px 24px;
+          background-color: #dcf3fa;
+          background-image:
+               url("/assets/img/mob/mob_form_bg.png"),
+               linear-gradient(180deg, #dcf3fa 0%, #eef8fb 62%, #d1edf5 100%);
+          background-position: center;
+          background-size: cover;
+          background-repeat: no-repeat;
+     }
+
+     html.desktop-view #agent-form.form-card {
+          width: 92vw;
+          max-width: 880px;
+          margin: 0 auto;
+          padding: 34px 36px 36px;
+          gap: 20px 26px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          transform: scale(1.06);
+          transform-origin: center;
+     }
+
+     html.desktop-view .header-text h2 {
+          font-size: 30px;
+     }
+
+     html.desktop-view .field label {
+          font-size: 15px;
+     }
+
+     html.desktop-view .field select,
+     html.desktop-view .field input[type="text"],
+     html.desktop-view .field input[type="tel"],
+     html.desktop-view .field textarea {
+          font-size: 16px;
+          padding: 14px 16px;
+     }
+
+     html.desktop-view .btn-primary {
+          font-size: 20px;
+          padding: 17px 32px;
+     }
+
+     /* ===== MOBILE "DESKTOP SITE" VIEW: CLEAN OPEN YOUR WISHES CARD ===== */
+     /* ===== MOBILE "DESKTOP SITE" VIEW: FULL-SCREEN BACKGROUND + CENTERED CARD ===== */
+     html.desktop-view #card {
+          padding: 40px 28px 160px;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background-color: #f4fbfd;
+          background-image: url("/assets/img/mob/mob_open_your_wishes.png");
+          background-position: bottom;
+          background-size: cover;
+          background-repeat: no-repeat;
+     }
+
+     html.desktop-view .card-content-right {
+          width: min(92vw, 760px);
+          margin: 0 auto;
+          padding: 40px 36px 38px;
+          gap: 16px;
+          border-radius: 30px;
+          background: rgba(255, 255, 255, 0.92);
+          backdrop-filter: blur(10px);
+          box-shadow: 0 18px 44px rgba(6, 58, 78, 0.18);
+     }
+
+     html.desktop-view .card-header-ecg svg {
+          width: 300px;
+          height: 60px;
+     }
+
+     html.desktop-view .card-title {
+          font-size: 72px;
+     }
+
+     html.desktop-view .title-swash {
+          width: 340px;
+     }
+
+     html.desktop-view .pill-row {
+          width: 90%;
+          max-width: 560px;
+     }
+
+     html.desktop-view .pill-badge {
+          font-size: 24px;
+          padding: 10px 30px;
+     }
+
+     html.desktop-view #custom-note {
+          font-size: 28px;
+          max-width: 600px;
+     }
+
+     html.desktop-view .card-sub-wish {
+          font-size: 34px;
+     }
+
+     html.desktop-view .pill-agent {
+          font-size: 22px;
+          padding: 9px 28px;
+     }
+
+     html.desktop-view #go {
+          font-size: 24px;
+          padding: 16px 40px;
+          margin-top: 8px;
      }
 
      html.desktop-view #poster {
@@ -104,49 +234,63 @@
 
 /* ---------- Mobile Portrait Layout (≤ 720px) ---------- */
 @media (max-width: 720px) {
-     .bg-shape {
-          display: none;
-     }
 
+     /* Step 1: Form — keep Form_Bg.png visible behind card */
      #agent-form-wrap {
-          padding: 14px 12px 36px;
+          padding: 16px 12px 36px;
           align-items: flex-start;
+          justify-content: center;
+          background-color: #dcf3fa;
+          background-image:
+               url("/assets/img/mob/mob_form_bg.png"),
+               linear-gradient(180deg, #dcf3fa 0%, #eef8fb 62%, #d1edf5 100%);
+          background-position: center bottom;
+          background-size: cover;
+          background-repeat: no-repeat;
      }
 
      #agent-form.form-card {
           grid-template-columns: minmax(0, 1fr);
           width: 100%;
           max-width: 100%;
-          padding: 22px 18px 24px;
+          margin: 0;
+          padding: 20px 16px 22px;
           gap: 14px;
           border-radius: 22px;
-          border-width: 3px;
-          border-top-width: 6px;
+          border-width: 2.5px;
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(236, 249, 252, 0.88) 100%);
+          backdrop-filter: blur(4px);
      }
 
-     #upload-preview-wrap,
-     #thumb-preview-wrap {
-          grid-area: auto;
-     }
-
-     #agent-form>h2 {
-          font-size: 22px;
+     .form-header-row {
           gap: 10px;
+          padding: 2px 0 12px;
      }
 
-     #agent-form>h2::after {
-          width: 38px;
-          height: 38px;
-          background:
-               linear-gradient(#fff, #fff) center / 16px 4.5px no-repeat,
-               linear-gradient(#fff, #fff) center / 4.5px 16px no-repeat,
-               radial-gradient(circle at 30% 25%, #ff9eb5 0%, #f45e80 55%, #dc3e65 100%);
+     .header-icon-box,
+     .header-plus-btn {
+          width: 42px;
+          height: 42px;
+          border-radius: 11px;
+          font-size: 26px;
      }
 
-     #agent-form>p.sub {
-          font-size: 12.5px;
-          margin: -8px 0 2px;
-          padding-bottom: 12px;
+     .header-icon-box svg {
+          width: 32px;
+          height: 32px;
+     }
+
+     .header-divider {
+          height: 36px;
+     }
+
+     .header-text h2 {
+          font-size: 18px;
+     }
+
+     .header-text p.sub {
+          font-size: 11.5px;
+          margin-top: 2px;
      }
 
      .field select,
@@ -155,7 +299,7 @@
      .field textarea {
           font-size: 16px;
           padding: 12px 14px;
-          border-radius: 14px;
+          border-radius: 12px;
      }
 
      .name-row {
@@ -163,9 +307,17 @@
           gap: 8px;
      }
 
-     .upload-box .upload-label {
-          padding: 16px 12px;
+     .upload-box .upload-label-row {
+          padding: 14px 12px;
+          gap: 10px;
+     }
+
+     .upload-text-group strong {
           font-size: 13.5px;
+     }
+
+     .upload-text-group span {
+          font-size: 11px;
      }
 
      .preview-wrap img {
@@ -177,6 +329,74 @@
           font-size: 16px;
      }
 
+
+     /* Step 2: Open Your Wishes / Countdown — centered on mobile */
+     #card {
+          padding: 24px 14px 120px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          background-color: #f3fbfd;
+          background-image: url("/assets/img//mob/mob_open_your_wishes.png");
+          background-position: center bottom;
+          background-size: contain;
+          background-repeat: no-repeat;
+     }
+
+     .card-content-right {
+          width: 94%;
+          margin: 24px auto 0;
+          padding: 20px 16px;
+          gap: 8px;
+          border-radius: 22px;
+          background: rgba(255, 255, 255, 0.88);
+          backdrop-filter: blur(8px);
+          box-shadow: 0 12px 28px rgba(6, 58, 78, 0.16);
+     }
+
+     .card-header-ecg svg {
+          width: 210px;
+          height: 42px;
+     }
+
+     .card-title {
+          font-size: clamp(34px, 9vw, 48px);
+     }
+
+     .title-swash {
+          width: 78%;
+     }
+
+     .pill-row {
+          width: 100%;
+          gap: 8px;
+     }
+
+     .pill-badge {
+          font-size: 14px;
+          padding: 6px 18px;
+     }
+
+     #custom-note {
+          font-size: 15px;
+     }
+
+     .card-sub-wish {
+          font-size: 19px;
+     }
+
+     .pill-agent {
+          font-size: 13.5px;
+          padding: 6px 18px;
+     }
+
+     #go {
+          padding: 12px 26px;
+          font-size: 16px;
+     }
+
+     /* Step 3: Curtains & Controls */
      .c {
           top: 4dvh;
           bottom: 9dvh;
@@ -198,29 +418,6 @@
           height: 32px;
           border-top-width: 8px;
           background-size: 28px 100%;
-     }
-
-     #msg {
-          inset: 4dvh 4% 9dvh 4%;
-     }
-
-     #card {
-          padding: 24px 18px;
-          gap: 8px;
-          width: 92vw;
-          max-width: 92vw;
-          border-radius: 22px;
-     }
-
-     .heart-badge {
-          width: 46px;
-          height: 46px;
-          font-size: 22px;
-     }
-
-     #go {
-          padding: 12px 26px;
-          font-size: 16px;
      }
 
      #again {
@@ -265,11 +462,15 @@
 /* ---------- Very Small Phones (≤ 400px) ---------- */
 @media (max-width: 400px) {
      #agent-form.form-card {
-          padding: 18px 14px 20px;
+          padding: 16px 12px 18px;
      }
 
-     #agent-form>h2 {
-          font-size: 19px;
+     .header-text h2 {
+          font-size: 16px;
+     }
+
+     .header-plus-btn {
+          display: none;
      }
 
      .name-row {
@@ -291,6 +492,31 @@
 
 /* ---------- Mobile Landscape (short screens) ---------- */
 @media (max-height: 520px) and (orientation: landscape) {
+     #agent-form-wrap {
+          align-items: flex-start;
+          justify-content: center;
+          padding: 12px 16px;
+     }
+
+     #agent-form.form-card {
+          max-width: 92vw;
+          padding: 16px 20px;
+          gap: 10px 16px;
+     }
+
+     .card-content-right {
+          padding: 12px 18px;
+          gap: 4px;
+     }
+
+     .card-header-ecg svg {
+          height: 36px;
+     }
+
+     .card-title {
+          font-size: clamp(28px, 5vw, 44px);
+     }
+
      #poster {
           height: 76dvh;
           width: auto;
@@ -300,10 +526,5 @@
      #agent-bar {
           bottom: 8px;
           padding: 6px 10px;
-     }
-
-     #card {
-          padding: 16px 22px;
-          gap: 6px;
      }
 }

@@ -442,10 +442,6 @@
     document.title = data.name
       ? `Dear, ${data.name}, Get Well Soon From ${data.agent}`
       : `Get Well Soon From ${data.agent}`;
-    document.getElementById("customer-greeting").textContent = data.name
-      ? `Dear ${data.name},`
-      : "";
-    document.getElementById("custom-note").textContent = data.msg || "";
     document.getElementById("agent-credit").textContent = data.agent
       ? `— From ${data.agent}`
       : "";

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-
-<html lang="en" class="desktop-view">
+<html lang="en">
 
 <head>
      <meta charset="utf-8">
@@ -35,124 +34,36 @@
 </head>
 
 <body>
-     <!-- ===== STEP 3: POSTER BACKGROUND & POSTER ===== -->
-     <div id="bg" aria-hidden="true"></div>
-     <img id="poster" alt="Get Well Soon poster">
-     <div class="c l"></div>
-     <div class="c r"></div>
-     <div class="v"></div>
 
-     <!-- ===== STEP 2: OPEN YOUR WISHES CARD OVERLAY ===== -->
-     <div id="msg">
-          <div id="card">
-               <div class="card-content-right">
-                    <!-- ECG Heart Header -->
-                    <div class="card-header-ecg">
-                         <svg viewBox="0 0 280 56" width="260" height="52" fill="none" aria-hidden="true">
-                              <path d="M10 34 Q55 24 102 28" stroke="#0c8b96" stroke-width="2.5"
-                                   stroke-linecap="round" />
-                              <path d="M178 28 Q225 22 270 30" stroke="#0c8b96" stroke-width="2.5"
-                                   stroke-linecap="round" />
-                              <path d="M140 50 C140 50 112 34 112 18 C112 9 119 3 128 3 C134 3 138 7 140 12 C142 7 146 3 152 3 C161 3 168 9 168 18 C168 34 140 50 140 50Z"
-                                   fill="#0b8594" />
-                              <path d="M118 25 H129 L134 14 L141 37 L147 21 L151 25 H162" stroke="#ffffff"
-                                   stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
-                         </svg>
-                    </div>
+     <!-- Toast Notification -->
+     <div id="toast" role="status" aria-live="polite">Share link copied</div>
 
-                    <!-- Script Title -->
-                    <h1 class="card-title">Get Well Soon</h1>
-                    <svg class="title-swash" viewBox="0 0 320 20" width="300" height="18" fill="none"
-                         aria-hidden="true">
-                         <path d="M10 14 Q160 -2 310 10" stroke="#0c8b96" stroke-width="4" stroke-linecap="round" />
-                    </svg>
-
-                    <!-- Pill Badge (Static "Wishes") -->
-                    <div class="pill-row">
-                         <span class="pill-line"></span>
-                         <div class="pill-badge">Wishes</div>
-                         <span class="pill-line"></span>
-                    </div>
-
-                    <!-- Bottom Agent Pill -->
-                    <div class="pill-row pill-row-sm">
-                         <span class="pill-line"></span>
-                         <p id="agent-credit" class="pill-badge pill-agent">From Our Team</p>
-                         <span class="pill-line"></span>
-                    </div>
-
-                    <div id="num" hidden></div>
-                    <span id="gw">
-                         <button id="go">Open your wishes <span class="btn-arrow">›</span></button>
-                    </span>
-               </div>
-          </div>
-     </div>
-
-     <div class="p a">🩺</div>
-     <div class="p b">💐</div>
-     <canvas></canvas>
-     <button id="again">Replay</button>
-
-     <!-- Toast -->
-     <div id="toast">Link copied!</div>
-
-     <!-- ===== STEP 1: AGENT FORM OVERLAY (CUSTOM BACKGROUND) ===== -->
+     <!-- ===== STEP 1: AGENT FORM CARD (DEFAULT SCREEN) ===== -->
      <div id="agent-form-wrap">
           <form class="form-card" id="agent-form">
-               <!-- Horizontal Header -->
                <div class="form-header-row">
                     <div class="header-icon-box" aria-hidden="true">
-                         <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
-                              <rect x="5" y="7" width="33" height="31" rx="8" fill="url(#imgGrad)" />
-                              <circle cx="15" cy="17" r="3.5" fill="#d9f4ff" />
-                              <path d="M8 31l8-9 6 6 5-5 8 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
-                                   stroke-linejoin="round" />
-                              <circle cx="37" cy="34" r="9.5" fill="#ef4444" stroke="#fff" stroke-width="2.5" />
-                              <path d="M37 30v8M33 34h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
-                              <defs>
-                                   <linearGradient id="imgGrad" x1="5" y1="7" x2="38" y2="38"
-                                        gradientUnits="userSpaceOnUse">
-                                        <stop stop-color="#60a5fa" />
-                                        <stop offset="1" stop-color="#4f46e5" />
-                                   </linearGradient>
-                              </defs>
+                         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M19.5 12.572l-7.5 7.428l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572" />
+                              <path d="M3 12h4l2-3 4 6 2-3h6" />
                          </svg>
                     </div>
-                    <div class="header-divider" aria-hidden="true"></div>
                     <div class="header-text">
-                         <h2>Create Get Well Soon Card</h2>
-                         <p class="sub">Upload your original HD poster and an optional thumbnail for WhatsApp link
-                              previews.</p>
+                         <h1>Create Get Well Soon Card</h1>
+                         <p>Upload your poster and optional thumbnail to generate a shareable card.</p>
                     </div>
-                    <div class="header-plus-btn" aria-hidden="true">+</div>
                </div>
 
-               <!-- Row 1 Full: Agent Name -->
-               <div class="field f_1">
-                    <label for="f-agent">
-                         <span class="lbl-svg badge-circle lbl-teal-bg" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" width="11" height="11" fill="#fff">
-                                   <path
-                                        d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.9 0-7 1.9-7 4.5V20h14v-1.5c0-2.6-3.1-4.5-7-4.5Z" />
-                              </svg>
-                         </span>
-                         Agent Name *
-                    </label>
-                    <input id="f-agent" type="text" value="Sudhakar Kumbhar" required>
+               <!-- Full-width Agent Name -->
+               <div class="field col-span-2">
+                    <label for="f-agent">Agent Name *</label>
+                    <input id="f-agent" type="text" value="Sudhakar Kumbhar" required />
                </div>
 
-               <!-- Row 2 Left: Customer Name -->
-               <div class="field f_2">
-                    <label for="f-name">
-                         <span class="lbl-svg lbl-blue" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                                   <path
-                                        d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z" />
-                              </svg>
-                         </span>
-                         Customer Name
-                    </label>
+               <!-- Customer Name -->
+               <div class="field">
+                    <label for="f-name">Customer Name</label>
                     <div class="name-row">
                          <select id="f-prefix" aria-label="Prefix">
                               <option value="Mr.">Mr.</option>
@@ -161,124 +72,161 @@
                               <option value="Dr.">Dr.</option>
                               <option value="">None</option>
                          </select>
-                         <input type="text" id="f-name" placeholder="Enter customer name" required />
+                         <input id="f-name" type="text" placeholder="Enter customer name" />
                     </div>
                </div>
 
-               <!-- Row 2 Right: WhatsApp Number -->
-               <div class="field f_3">
-                    <label for="f-phone">
-                         <span class="lbl-svg badge-circle lbl-green-bg" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" width="11" height="11" fill="#fff">
-                                   <path
-                                        d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.1 21 3 13.9 3 5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.9Z" />
-                              </svg>
-                         </span>
-                         Customer Number
-                    </label>
-                    <input id="f-phone" type="tel" placeholder="e.g., 919876543210">
+               <!-- Customer Number -->
+               <div class="field">
+                    <label for="f-phone">Customer Number <span class="opt">(WhatsApp)</span></label>
+                    <input id="f-phone" type="tel" placeholder="e.g., 919876543210" />
                </div>
 
-               <!-- Row 3 Full: Get Well Soon Message -->
-               <div class="field f_4">
-                    <label for="f-msg">
-                         <span class="lbl-svg lbl-navy" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                                   <path
-                                        d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2Zm3 5v2h10V9H7Zm0 4v2h7v-2H7Z" />
-                              </svg>
-                         </span>
-                         Get Well Soon Message
-                    </label>
-                    <textarea id="f-msg"
-                         placeholder="Wishing you a speedy recovery and good health!">Wishing you a speedy recovery and good health!</textarea>
+               <!-- Full-width Get Well Soon Message -->
+               <div class="field col-span-2">
+                    <label for="f-msg">Get Well Soon Message</label>
+                    <textarea id="f-msg">Wishing you a speedy recovery and good health!</textarea>
                </div>
 
-               <!-- Row 4 Left: Upload Poster -->
-               <div class="field f_5">
-                    <label>
-                         <span class="lbl-svg lbl-blue" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                                   <path
-                                        d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm3 11h10l-3.5-4.5-2.5 3-1.5-2L7 16Zm2-6.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />
-                              </svg>
-                         </span>
-                         Upload Poster Image
-                    </label>
+               <!-- Upload Poster Image -->
+               <div class="field">
+                    <label for="f-poster">Upload Poster Image</label>
                     <div class="upload-box">
-                         <label class="upload-label upload-label-row" for="f-poster-file">
-                              <span class="upload-icon-badge" aria-hidden="true">
-                                   <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
-                                        <path d="M11 29h19a6 6 0 0 0 1-11.9A8.5 8.5 0 0 0 14.5 15a6.5 6.5 0 0 0-3.5 14Z"
-                                             fill="#2ea8f0" />
-                                        <path d="M20 27v-9m0 0l-4 4m4-4l4 4" stroke="#fff" stroke-width="2.6"
-                                             stroke-linecap="round" stroke-linejoin="round" />
+                         <label class="upload-label" for="f-poster">
+                              <span class="upload-icon" aria-hidden="true">
+                                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                                        <circle cx="8.5" cy="8.5" r="1.5" />
+                                        <path d="M21 15l-5-5L5 21" />
                                    </svg>
                               </span>
-                              <span class="upload-text-group">
-                                   <strong>Click to upload poster</strong>
-                                   <span>JPG, PNG, or WEBP (100% original quality)</span>
+                              <span class="upload-meta">
+                                   <strong>Choose poster file</strong>
+                                   <span>JPG, PNG, or WEBP</span>
                               </span>
                          </label>
-                         <input id="f-poster-file" type="file" accept="image/*">
+                         <input id="f-poster" type="file" accept="image/*" />
                     </div>
-                    <div id="upload-status" class="upload-status"></div>
-                    <div id="upload-preview-wrap" class="preview-wrap">
-                         <img id="upload-preview-img" alt="Uploaded poster preview">
-                         <button type="button" id="btn-remove-poster" class="btn-remove">✕ Remove uploaded
-                              poster</button>
+                    <div class="upload-progress" id="poster-progress">
+                         <div class="progress-info">
+                              <span class="progress-label">Uploading poster...</span>
+                              <span class="progress-percent" id="poster-percent">0%</span>
+                         </div>
+                         <div class="progress-track">
+                              <div class="progress-bar" id="poster-bar"></div>
+                         </div>
+                    </div>
+                    <div class="preview-wrap" id="poster-preview-wrap">
+                         <img id="poster-preview-img" alt="Poster preview" />
+                         <button type="button" class="btn-remove" id="btn-remove-poster">Remove poster</button>
                     </div>
                </div>
 
-               <!-- Row 4 Right: Upload Thumbnail -->
-               <div class="field f_6">
-                    <label>
-                         <span class="lbl-svg lbl-teal" aria-hidden="true">
-                              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                                   <path
-                                        d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm3 11h10l-3.5-4.5-2.5 3-1.5-2L7 16Zm2-6.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z" />
-                              </svg>
-                         </span>
-                         Upload Thumbnail Image
-                    </label>
+               <!-- Upload Thumbnail Image -->
+               <div class="field">
+                    <label for="f-thumb">Upload Thumbnail Image <span class="opt">(Optional)</span></label>
                     <div class="upload-box">
-                         <label class="upload-label upload-label-row" for="f-thumb-file">
-                              <span class="upload-icon-badge" aria-hidden="true">
-                                   <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
-                                        <rect x="6" y="7" width="28" height="26" rx="6" fill="#0d9b94" />
-                                        <circle cx="15" cy="16" r="3" fill="#fff" />
-                                        <path d="M9 28l7-8 5 5 4-4 6 7H9Z" fill="#d8fffb" />
+                         <label class="upload-label" for="f-thumb">
+                              <span class="upload-icon" aria-hidden="true">
+                                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                        <polyline points="17 8 12 3 7 8" />
+                                        <line x1="12" y1="3" x2="12" y2="15" />
                                    </svg>
                               </span>
-                              <span class="upload-text-group">
-                                   <strong>Click to upload thumbnail</strong>
-                                   <span>Optional — if blank, poster will be used as thumbnail</span>
+                              <span class="upload-meta">
+                                   <strong>Choose thumbnail file</strong>
+                                   <span>Defaults to poster if blank</span>
                               </span>
                          </label>
-                         <input id="f-thumb-file" type="file" accept="image/*">
+                         <input id="f-thumb" type="file" accept="image/*" />
                     </div>
-                    <div id="thumb-upload-status" class="upload-status"></div>
-                    <div id="thumb-preview-wrap" class="preview-wrap">
-                         <img id="thumb-upload-preview-img" alt="Thumbnail preview">
-                         <button type="button" id="btn-remove-thumb" class="btn-remove">✕ Remove thumbnail</button>
+                    <div class="upload-progress" id="thumb-progress">
+                         <div class="progress-info">
+                              <span class="progress-label">Uploading thumbnail...</span>
+                              <span class="progress-percent" id="thumb-percent">0%</span>
+                         </div>
+                         <div class="progress-track">
+                              <div class="progress-bar" id="thumb-bar"></div>
+                         </div>
+                    </div>
+                    <div class="preview-wrap" id="thumb-preview-wrap">
+                         <img id="thumb-preview-img" alt="Thumbnail preview" />
+                         <button type="button" class="btn-remove" id="btn-remove-thumb">Remove thumbnail</button>
                     </div>
                </div>
 
-               <!-- Full-width Submit Button -->
+               <!-- Submit Action -->
                <div class="form-actions">
-                    <button type="submit" id="btn-preview-submit" class="btn-primary">
-                         ▶ Preview Animation →
-                    </button>
+                    <button type="submit" class="btn-primary">Preview Animation →</button>
                </div>
           </form>
      </div>
 
-     <!-- Agent Bar -->
-     <div id="agent-bar">
-          <button id="btn-edit" type="button">✎ Edit Details</button>
-          <button id="btn-copy" type="button">🔗 Copy Share Link</button>
-          <button id="btn-wa" type="button">💬 Share on WhatsApp</button>
+     <!-- ===== STEP 2: OPEN YOUR WISHES OVERLAY ===== -->
+     <div id="wishes-overlay" class="hidden">
+          <div class="wishes-card" id="wishes-card">
+               <div class="wishes-inner" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+                    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="#0f766e" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                         <path d="M39 25.1L24 40 9 25.1a10 10 0 1 1 15-13.2 10 10 0 1 1 15 13.2z" />
+                         <path d="M12 24h6l3-5 5 10 3-5h7" />
+                    </svg>
+                    <h2 class="wishes-title">Get Well Soon</h2>
+                    <div class="delicate-line"></div>
+                    <span class="wishes-badge">Wishes</span>
+                    <p class="wishes-from" id="wishes-from-text">From Sudhakar Kumbhar</p>
+                    <button type="button" id="btn-open-wishes">Open your wishes ›</button>
+               </div>
+               <div id="countdown-num">3</div>
+          </div>
      </div>
+
+     <!-- ===== STEP 3: CURTAIN REVEAL & POSTER STAGE ===== -->
+     <div id="stage">
+          <canvas id="particle-canvas"></canvas>
+          <div class="valance"></div>
+          <div class="curtain curtain-left"></div>
+          <div class="curtain curtain-right"></div>
+
+          <div class="poster-frame">
+               <img id="uploaded-poster-display" alt="Get Well Soon Poster" />
+
+               <!-- Built-in Minimalist Botanical Poster (Default) -->
+               <div class="default-poster" id="default-poster">
+                    <span class="poster-top-tag">Warm Wishes</span>
+
+                    <div class="poster-center">
+                         <svg viewBox="0 0 120 80" width="96" height="64" fill="none" stroke="#0f766e"
+                              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M60 72C60 46 60 28 60 12" />
+                              <path d="M60 52C44 50 32 38 30 24c14 2 26 14 30 28z" fill="#ccfbf1" fill-opacity="0.55" />
+                              <path d="M60 42c16-2 28-14 30-28-14 2-26 14-30 28z" fill="#ccfbf1" fill-opacity="0.55" />
+                              <path d="M60 26c-8-4-14-12-16-20 8 4 14 12 16 20z" fill="#99f6e4" fill-opacity="0.5" />
+                              <path d="M60 26c8-4 14-12 16-20-8 4-14 12-16 20z" fill="#99f6e4" fill-opacity="0.5" />
+                         </svg>
+                         <h2>Get Well<br />Soon</h2>
+                         <p class="poster-recipient" id="poster-recipient"></p>
+                         <p class="poster-message" id="poster-message">Wishing you a speedy recovery and good health!
+                         </p>
+                    </div>
+
+                    <div class="poster-footer" id="poster-from">From Sudhakar Kumbhar</div>
+               </div>
+          </div>
+
+          <button type="button" id="btn-replay">Replay</button>
+     </div>
+
+     <!-- Bottom Agent Bar (Plain Text, No Emojis) -->
+     <div id="agent-bar">
+          <button type="button" id="btn-edit">Edit Details</button>
+          <button type="button" id="btn-copy">Copy Share Link</button>
+          <button type="button" id="btn-wa">Share on WhatsApp</button>
+     </div>
+
 </body>
 
 </html>

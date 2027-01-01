@@ -1,635 +1,366 @@
 (function () {
   "use strict";
 
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+  const formWrap = document.getElementById("agent-form-wrap");
+  const form = document.getElementById("agent-form");
+  const wishesOverlay = document.getElementById("wishes-overlay");
+  const wishesCard = document.getElementById("wishes-card");
+  const wishesFromText = document.getElementById("wishes-from-text");
+  const btnOpenWishes = document.getElementById("btn-open-wishes");
+  const countdownNum = document.getElementById("countdown-num");
+  const stage = document.getElementById("stage");
+  const btnReplay = document.getElementById("btn-replay");
+  const agentBar = document.getElementById("agent-bar");
+  const toast = document.getElementById("toast");
 
-  // =========================================================
-  // 1. CURTAIN COUNTDOWN & CONFETTI ANIMATION
-  // =========================================================
-  const body = document.body;
-  const bgEl = document.getElementById("bg");
-  const numEl = document.getElementById("num");
-  const goBtn = document.getElementById("go");
-  const againBtn = document.getElementById("again");
-  const canvas = document.querySelector("canvas");
-  const ctx = canvas ? canvas.getContext("2d") : null;
+  const posterInput = document.getElementById("f-poster");
+  const posterProgress = document.getElementById("poster-progress");
+  const posterPercent = document.getElementById("poster-percent");
+  const posterBar = document.getElementById("poster-bar");
+  const posterPreviewWrap = document.getElementById("poster-preview-wrap");
+  const posterPreviewImg = document.getElementById("poster-preview-img");
+  const btnRemovePoster = document.getElementById("btn-remove-poster");
 
-  const COLORS = ["#e5484d", "#0b7fa0", "#2ec4b6", "#16a34a", "#7cc3cf"];
+  const thumbInput = document.getElementById("f-thumb");
+  const thumbProgress = document.getElementById("thumb-progress");
+  const thumbPercent = document.getElementById("thumb-percent");
+  const thumbBar = document.getElementById("thumb-bar");
+  const thumbPreviewWrap = document.getElementById("thumb-preview-wrap");
+  const thumbPreviewImg = document.getElementById("thumb-preview-img");
+  const btnRemoveThumb = document.getElementById("btn-remove-thumb");
+
+  const uploadedPosterDisplay = document.getElementById(
+    "uploaded-poster-display",
+  );
+  const defaultPoster = document.getElementById("default-poster");
+  const posterRecipient = document.getElementById("poster-recipient");
+  const posterMessage = document.getElementById("poster-message");
+  const posterFrom = document.getElementById("poster-from");
+
+  const canvas = document.getElementById("particle-canvas");
+  const ctx = canvas.getContext("2d");
+
+  // Muted executive paper-blast colors
+  const PAPER_COLORS = ["#0f766e", "#14b8a6", "#64748b", "#cbd5e1", "#d97706"];
+
+  let uploadedPosterUrl = "";
+  let uploadedThumbUrl = "";
+  let countdownTimers = [];
   let particles = [];
-  let timers = [];
-  let confettiActive = false;
-  let rafId = 0;
+  let papers = [];
+  let particleRaf = 0;
 
-  function resizeCanvas() {
-    if (!canvas) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove("show"), 2400);
   }
-
-  resizeCanvas();
-  window.addEventListener("resize", resizeCanvas);
 
   function rand(a, b) {
     return a + Math.random() * (b - a);
   }
 
-  function addParticle(px, py, vx, vy, isFloatingIcon) {
-    const isPortrait = window.matchMedia("(orientation: portrait)").matches;
-    const isLaptop = !isPortrait && window.innerWidth >= 900;
-    const iconSize = isLaptop ? rand(30, 50) : rand(26, 42);
-
-    particles.push({
-      x: px,
-      y: py,
-      vx,
-      vy,
-      h: Boolean(isFloatingIcon),
-      s: isFloatingIcon ? iconSize : rand(7, 13),
-      c: COLORS[rand(0, COLORS.length) | 0],
-      a: rand(0, 6),
-      va: rand(-0.2, 0.2),
-    });
+  // Responsive Canvas Setup
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
   }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
 
-  function ensureFrameLoop() {
-    if (!rafId && ctx && canvas) {
-      rafId = requestAnimationFrame(renderFrame);
-    }
-  }
-
-  function burst() {
-    if (reducedMotion || !canvas) return;
+  // Single subtle paper blast from both bottom corners
+  function triggerPaperBlast() {
     const scale = Math.sqrt(window.innerHeight / 800);
     [0, 1].forEach((side) => {
-      for (let i = 0; i < 80; i++) {
-        addParticle(
-          side ? window.innerWidth : 0,
-          window.innerHeight,
-          (side ? -1 : 1) * rand(3, 14) * scale,
-          -rand(10, 28) * scale,
-          false,
-        );
+      for (let i = 0; i < 35; i++) {
+        papers.push({
+          x: side ? canvas.width : 0,
+          y: canvas.height,
+          vx: (side ? -1 : 1) * rand(3, 12) * scale,
+          vy: -rand(10, 24) * scale,
+          w: rand(6, 11),
+          h: rand(3, 5),
+          c: PAPER_COLORS[rand(0, PAPER_COLORS.length) | 0],
+          a: rand(0, Math.PI * 2),
+          va: rand(-0.18, 0.18),
+        });
       }
     });
-    ensureFrameLoop();
   }
 
-  function renderFrame() {
-    rafId = 0;
-    if (!ctx || !canvas) return;
+  // Subtle Floating Light Particles + Optional Single Paper Blast
+  function startParticles() {
+    particles = Array.from({ length: 28 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 1.5 + Math.random() * 2.5,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -0.25 - Math.random() * 0.35,
+      alpha: 0.15 + Math.random() * 0.35,
+    }));
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (particleRaf) cancelAnimationFrame(particleRaf);
 
-    if (confettiActive && !reducedMotion && Math.random() < 0.06) {
-      const isPortrait = window.matchMedia("(orientation: portrait)").matches;
-      const floatSpeed = isPortrait ? -rand(3, 6) : -rand(1, 2.5);
-
-      addParticle(
-        rand(0, window.innerWidth),
-        window.innerHeight + 30,
-        rand(-0.5, 0.5),
-        floatSpeed,
-        true,
-      );
-    }
-
-    particles = particles.filter((p) =>
-      p.h ? p.y > -40 : p.y < window.innerHeight + 40,
-    );
-
-    particles.forEach((p) => {
-      if (!p.h) {
-        p.vx *= 0.985;
-        p.vy = p.vy * 0.985 + 0.32;
-      }
-      p.x += p.vx;
-      p.y += p.vy;
-      p.a += p.va;
-
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.fillStyle = p.c;
-
-      if (p.h) {
-        ctx.font = `${p.s}px sans-serif`;
-        ctx.fillText(p.a < 3 ? "♥" : "✚", Math.sin(p.a / 4) * 12, 0);
-      } else {
-        ctx.rotate(p.a);
-        ctx.beginPath();
-        if (typeof ctx.roundRect === "function") {
-          ctx.roundRect(-p.s, -p.s / 3, p.s * 2, p.s * 0.66, p.s / 3);
-        } else {
-          ctx.rect(-p.s, -p.s / 3, p.s * 2, p.s * 0.66);
-        }
-        ctx.fill();
-      }
-      ctx.restore();
-    });
-
-    if (confettiActive || particles.length > 0) {
-      rafId = requestAnimationFrame(renderFrame);
-    }
-  }
-
-  function later(fn, delay) {
-    timers.push(setTimeout(fn, delay));
-  }
-
-  function resetAnimation() {
-    timers.forEach(clearTimeout);
-    timers = [];
-    confettiActive = false;
-    particles = [];
-    if (rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-    if (ctx && canvas) {
+    function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Ambient floating light dots
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(15, 118, 110, ${p.alpha})`;
+        ctx.fill();
+      });
+
+      // Subtle paper rectangles (fades out once they fall off screen)
+      papers = papers.filter((p) => p.y < canvas.height + 40);
+      papers.forEach((p) => {
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.28;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.a += p.va;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.a);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      particleRaf = requestAnimationFrame(loop);
     }
-    body.classList.remove("run", "open");
-    if (numEl) numEl.hidden = true;
+    loop();
   }
 
-  function startAnimation() {
-    resetAnimation();
-    body.classList.add("run");
-    let count = 5;
+  function stopParticles() {
+    if (particleRaf) {
+      cancelAnimationFrame(particleRaf);
+      particleRaf = 0;
+    }
+    particles = [];
+    papers = [];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Upload Progress Animation Helper (10% -> 35% -> 75% -> 100%)
+  function runUploadProgress({
+    file,
+    progressWrap,
+    barEl,
+    percentEl,
+    previewWrap,
+    previewImg,
+    setUrl,
+    getUrl,
+  }) {
+    if (!file || !file.type.startsWith("image/")) return;
+
+    previewWrap.classList.remove("show");
+    if (progressWrap._timer) {
+      clearTimeout(progressWrap._timer);
+      progressWrap._timer = null;
+    }
+
+    progressWrap.classList.add("show");
+    barEl.style.width = "0%";
+    percentEl.textContent = "0%";
+
+    const steps = [
+      { pct: 10, delay: 140 },
+      { pct: 35, delay: 220 },
+      { pct: 75, delay: 260 },
+      { pct: 100, delay: 220 },
+    ];
+
+    let i = 0;
+    function nextStep() {
+      if (i < steps.length) {
+        const { pct, delay } = steps[i++];
+        barEl.style.width = `${pct}%`;
+        percentEl.textContent = `${pct}%`;
+        progressWrap._timer = setTimeout(nextStep, delay);
+      } else {
+        const prev = getUrl();
+        if (prev) URL.revokeObjectURL(prev);
+        const url = URL.createObjectURL(file);
+        setUrl(url);
+        previewImg.src = url;
+        progressWrap.classList.remove("show");
+        previewWrap.classList.add("show");
+      }
+    }
+    nextStep();
+  }
+
+  // File Upload Previews
+  posterInput.addEventListener("change", (e) => {
+    runUploadProgress({
+      file: e.target.files[0],
+      progressWrap: posterProgress,
+      barEl: posterBar,
+      percentEl: posterPercent,
+      previewWrap: posterPreviewWrap,
+      previewImg: posterPreviewImg,
+      getUrl: () => uploadedPosterUrl,
+      setUrl: (u) => {
+        uploadedPosterUrl = u;
+      },
+    });
+  });
+
+  btnRemovePoster.addEventListener("click", () => {
+    if (posterProgress._timer) clearTimeout(posterProgress._timer);
+    posterProgress.classList.remove("show");
+    posterBar.style.width = "0%";
+    posterPercent.textContent = "0%";
+    if (uploadedPosterUrl) URL.revokeObjectURL(uploadedPosterUrl);
+    uploadedPosterUrl = "";
+    posterInput.value = "";
+    posterPreviewWrap.classList.remove("show");
+    posterPreviewImg.removeAttribute("src");
+  });
+
+  thumbInput.addEventListener("change", (e) => {
+    runUploadProgress({
+      file: e.target.files[0],
+      progressWrap: thumbProgress,
+      barEl: thumbBar,
+      percentEl: thumbPercent,
+      previewWrap: thumbPreviewWrap,
+      previewImg: thumbPreviewImg,
+      getUrl: () => uploadedThumbUrl,
+      setUrl: (u) => {
+        uploadedThumbUrl = u;
+      },
+    });
+  });
+
+  btnRemoveThumb.addEventListener("click", () => {
+    if (thumbProgress._timer) clearTimeout(thumbProgress._timer);
+    thumbProgress.classList.remove("show");
+    thumbBar.style.width = "0%";
+    thumbPercent.textContent = "0%";
+    if (uploadedThumbUrl) URL.revokeObjectURL(uploadedThumbUrl);
+    uploadedThumbUrl = "";
+    thumbInput.value = "";
+    thumbPreviewWrap.classList.remove("show");
+    thumbPreviewImg.removeAttribute("src");
+  });
+
+  function clearTimers() {
+    countdownTimers.forEach(clearTimeout);
+    countdownTimers = [];
+  }
+
+  function resetStage() {
+    clearTimers();
+    stopParticles();
+    stage.classList.remove("curtains-open");
+    wishesOverlay.classList.remove("fade-out");
+    wishesCard.classList.remove("counting");
+  }
+
+  function runReveal() {
+    resetStage();
+    wishesCard.classList.add("counting");
+    let n = 3;
 
     function tick() {
-      if (count > 0) {
-        if (numEl) {
-          numEl.hidden = false;
-          numEl.textContent = String(count--);
-        } else {
-          count--;
-        }
-        later(tick, 1000);
+      if (n > 0) {
+        countdownNum.textContent = String(n);
+        countdownNum.style.animation = "none";
+        void countdownNum.offsetWidth;
+        countdownNum.style.animation = "countFade 1s ease";
+        n -= 1;
+        countdownTimers.push(setTimeout(tick, 950));
       } else {
-        if (numEl) numEl.hidden = true;
-        body.classList.add("run", "open");
-        confettiActive = true;
-        ensureFrameLoop();
-        [800, 1400, 2200, 3200, 4400].forEach((t) => later(burst, t));
+        wishesOverlay.classList.add("fade-out");
+        stage.classList.add("curtains-open");
+        startParticles();
+        countdownTimers.push(setTimeout(triggerPaperBlast, 700));
       }
     }
-
     tick();
   }
 
-  if (goBtn) goBtn.addEventListener("click", startAnimation);
-  if (againBtn) againBtn.addEventListener("click", startAnimation);
+  // Form Submit -> Step 2
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const agent = document.getElementById("f-agent").value.trim() || "Our Team";
+    const prefix = document.getElementById("f-prefix").value;
+    const rawName = document.getElementById("f-name").value.trim();
+    const fullName = rawName ? (prefix ? `${prefix} ${rawName}` : rawName) : "";
+    const message =
+      document.getElementById("f-msg").value.trim() ||
+      "Wishing you a speedy recovery and good health!";
 
-  if (bgEl && !reducedMotion) {
-    window.addEventListener("mousemove", (e) => {
-      if (window.matchMedia("(orientation: portrait)").matches) return;
-      const xOffset = (0.5 - e.clientX / window.innerWidth) * 24;
-      const yOffset = (0.5 - e.clientY / window.innerHeight) * 14;
-      bgEl.style.transform = `scale(1.04) translate(${xOffset}px, ${yOffset}px)`;
-    });
-  }
+    wishesFromText.textContent = `From ${agent}`;
+    posterFrom.textContent = `From ${agent}`;
+    posterMessage.textContent = message;
+    posterRecipient.textContent = fullName ? `Dear ${fullName},` : "";
+    posterRecipient.style.display = fullName ? "block" : "none";
 
-  // =========================================================
-  // 2. AGENT FORM, IMGBB UPLOAD & SHARING
-  // =========================================================
-  const IMGBB_API_KEY = "dff014f9960f92cbe434154717ebdadb";
-  const posterImg = document.getElementById("poster");
-  if (!posterImg) return;
-
-  const DEFAULT_POSTER_SRC = posterImg.getAttribute("src") || "";
-  const DEFAULT_MSG = "Wishing you a speedy recovery and good health!";
-  const DEFAULT_AGENT = "Sudhakar Kumbhar";
-
-  const viewportMeta =
-    document.getElementById("viewport-meta") ||
-    document.querySelector('meta[name="viewport"]');
-
-  let viewportResizeTimer = 0;
-
-  function syncViewportLayout() {
-    window.scrollTo(0, 0);
-    resizeCanvas();
-    requestAnimationFrame(resizeCanvas);
-    clearTimeout(viewportResizeTimer);
-    viewportResizeTimer = setTimeout(resizeCanvas, 150);
-  }
-
-  function setDesktopViewport() {
-    document.documentElement.classList.add("desktop-view");
-    if (viewportMeta) {
-      viewportMeta.setAttribute("content", "width=1200");
-    }
-    syncViewportLayout();
-  }
-
-  function setMobileViewport() {
-    document.documentElement.classList.remove("desktop-view");
-    if (viewportMeta) {
-      viewportMeta.setAttribute(
-        "content",
-        "width=device-width, initial-scale=1.0",
-      );
-    }
-    syncViewportLayout();
-  }
-
-  const formWrap = document.getElementById("agent-form-wrap");
-  const form = document.getElementById("agent-form");
-  const submitBtn = document.getElementById("btn-preview-submit");
-  const agentBar = document.getElementById("agent-bar");
-  const toast = document.getElementById("toast");
-
-  const fileInput = document.getElementById("f-poster-file");
-  const statusEl = document.getElementById("upload-status");
-  const previewWrap = document.getElementById("upload-preview-wrap");
-  const previewImg = document.getElementById("upload-preview-img");
-  const removePosterBtn = document.getElementById("btn-remove-poster");
-
-  const thumbFileInput = document.getElementById("f-thumb-file");
-  const thumbStatusEl = document.getElementById("thumb-upload-status");
-  const thumbPreviewWrap = document.getElementById("thumb-preview-wrap");
-  const thumbPreviewImg = document.getElementById("thumb-upload-preview-img");
-  const removeThumbBtn = document.getElementById("btn-remove-thumb");
-
-  let hostedPosterUrl = "";
-  let localPreviewUrl = "";
-  let localThumbPreviewUrl = "";
-  let hostedThumbUrl = "";
-  let shortShareUrl = "";
-  let activeUploads = 0;
-
-  let currentData = {
-    name: "",
-    msg: DEFAULT_MSG,
-    agent: DEFAULT_AGENT,
-    phone: "",
-    poster: "",
-    thumb: "",
-  };
-
-  const expandImgBB = (val) =>
-    val ? (val.startsWith("http") ? val : `https://i.ibb.co/${val}`) : "";
-  const compactImgBB = (url) =>
-    url ? url.replace("https://i.ibb.co/", "") : "";
-
-  function revokeUrl(url) {
-    if (url && url.startsWith("blob:")) {
-      URL.revokeObjectURL(url);
-    }
-  }
-
-  function showToast(text) {
-    if (!toast) return;
-    toast.textContent = text;
-    toast.classList.add("show");
-    clearTimeout(toast._timeout);
-    toast._timeout = setTimeout(() => toast.classList.remove("show"), 2500);
-  }
-
-  function setStatus(el, text, type = "") {
-    if (!el) return;
-    el.textContent = text;
-    el.className = type ? `upload-status show ${type}` : "upload-status show";
-  }
-
-  async function uploadToImgBB(file, el, onSuccess) {
-    const uploadBox = el ? el.previousElementSibling : null;
-
-    if (!IMGBB_API_KEY || IMGBB_API_KEY === "YOUR_IMGBB_API_KEY_HERE") {
-      setStatus(el, "Add your free IMGBB_API_KEY in the code first.", "err");
-      return;
+    if (uploadedPosterUrl) {
+      uploadedPosterDisplay.src = uploadedPosterUrl;
+      uploadedPosterDisplay.style.display = "block";
+      defaultPoster.style.display = "none";
+    } else {
+      uploadedPosterDisplay.style.display = "none";
+      defaultPoster.style.display = "flex";
     }
 
-    setStatus(el, "Uploading original HD image...", "loading");
-    if (uploadBox && uploadBox.classList.contains("upload-box")) {
-      uploadBox.classList.add("uploading");
-    }
-    activeUploads += 1;
-    if (submitBtn) submitBtn.disabled = true;
+    formWrap.classList.add("hidden");
+    wishesOverlay.classList.remove("hidden");
+    agentBar.classList.add("show");
+    resetStage();
+  });
 
-    try {
-      const fd = new FormData();
-      fd.append("image", file);
-      const res = await fetch(
-        `https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`,
-        {
-          method: "POST",
-          body: fd,
-        },
-      );
-      const json = await res.json();
+  btnOpenWishes.addEventListener("click", runReveal);
+  btnReplay.addEventListener("click", runReveal);
 
-      if (json.success && json.data && json.data.url) {
-        onSuccess(json.data.url);
-        setStatus(el, "✓ Uploaded at 100% original quality!", "ok");
-      } else {
-        setStatus(el, "Upload failed. Check your IMGBB_API_KEY.", "err");
-      }
-    } catch {
-      setStatus(el, "Network error while uploading image.", "err");
-    } finally {
-      if (uploadBox && uploadBox.classList.contains("upload-box")) {
-        uploadBox.classList.remove("uploading");
-      }
-      activeUploads = Math.max(0, activeUploads - 1);
-      if (submitBtn) submitBtn.disabled = activeUploads > 0;
-    }
-  }
+  document.getElementById("btn-edit").addEventListener("click", () => {
+    resetStage();
+    wishesOverlay.classList.add("hidden");
+    agentBar.classList.remove("show");
+    formWrap.classList.remove("hidden");
+  });
 
-  if (fileInput) {
-    fileInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        showToast("Please select a valid image file.");
-        fileInput.value = "";
-        return;
-      }
-      revokeUrl(localPreviewUrl);
-      localPreviewUrl = URL.createObjectURL(file);
-      if (previewImg) previewImg.src = localPreviewUrl;
-      if (previewWrap) previewWrap.classList.add("show");
-      hostedPosterUrl = "";
-      uploadToImgBB(file, statusEl, (url) => {
-        hostedPosterUrl = url;
-      });
-    });
-  }
-
-  if (removePosterBtn) {
-    removePosterBtn.addEventListener("click", () => {
-      revokeUrl(localPreviewUrl);
-      hostedPosterUrl = "";
-      localPreviewUrl = "";
-      if (fileInput) fileInput.value = "";
-      if (previewImg) previewImg.removeAttribute("src");
-      if (previewWrap) previewWrap.classList.remove("show");
-      if (statusEl) statusEl.className = "upload-status";
-    });
-  }
-
-  function compressThumbnail(
-    file,
-    maxWidth = 1200,
-    maxHeight = 630,
-    quality = 0.8,
-  ) {
-    return new Promise((resolve) => {
-      const objectUrl = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        let { width, height } = img;
-        const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
-        width = Math.round(width * ratio);
-        height = Math.round(height * ratio);
-
-        const canvasEl = document.createElement("canvas");
-        canvasEl.width = width;
-        canvasEl.height = height;
-        const canvasCtx = canvasEl.getContext("2d");
-        if (!canvasCtx) {
-          URL.revokeObjectURL(objectUrl);
-          resolve(file);
-          return;
-        }
-        canvasCtx.drawImage(img, 0, 0, width, height);
-        URL.revokeObjectURL(objectUrl);
-
-        canvasEl.toBlob((blob) => resolve(blob || file), "image/jpeg", quality);
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        resolve(file);
-      };
-      img.src = objectUrl;
-    });
-  }
-
-  if (thumbFileInput) {
-    thumbFileInput.addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        showToast("Please select a valid image file.");
-        thumbFileInput.value = "";
-        return;
-      }
-      revokeUrl(localThumbPreviewUrl);
-      localThumbPreviewUrl = URL.createObjectURL(file);
-      if (thumbPreviewImg) thumbPreviewImg.src = localThumbPreviewUrl;
-      if (thumbPreviewWrap) thumbPreviewWrap.classList.add("show");
-      hostedThumbUrl = "";
-      setStatus(thumbStatusEl, "Optimizing thumbnail...", "loading");
-      const fastThumb = await compressThumbnail(file);
-      uploadToImgBB(fastThumb, thumbStatusEl, (url) => {
-        hostedThumbUrl = url;
-      });
-    });
-  }
-
-  if (removeThumbBtn) {
-    removeThumbBtn.addEventListener("click", () => {
-      revokeUrl(localThumbPreviewUrl);
-      localThumbPreviewUrl = "";
-      hostedThumbUrl = "";
-      if (thumbFileInput) thumbFileInput.value = "";
-      if (thumbPreviewImg) thumbPreviewImg.removeAttribute("src");
-      if (thumbPreviewWrap) thumbPreviewWrap.classList.remove("show");
-      if (thumbStatusEl) thumbStatusEl.className = "upload-status";
-    });
-  }
-
-  function applyDetails(data) {
-    currentData = data;
-    document.title = data.name
-      ? `Dear, ${data.name}, Get Well Soon From ${data.agent}`
-      : `Get Well Soon From ${data.agent}`;
-
-    const agentCreditEl = document.getElementById("agent-credit");
-    if (agentCreditEl) {
-      agentCreditEl.textContent = data.agent ? `— From ${data.agent}` : "";
-    }
-
-    posterImg.src = data.poster || localPreviewUrl || DEFAULT_POSTER_SRC;
-  }
-
-  function buildShareUrl(data) {
-    const url = window.location.protocol.startsWith("http")
-      ? new URL("/api/card", window.location.origin)
-      : new URL(window.location.href.split("?")[0]);
-
-    if (data.name) url.searchParams.set("n", data.name);
-    if (data.msg && data.msg !== DEFAULT_MSG)
-      url.searchParams.set("m", data.msg);
-    if (data.agent && data.agent !== DEFAULT_AGENT)
-      url.searchParams.set("a", data.agent);
-    if (data.poster) url.searchParams.set("p", compactImgBB(data.poster));
-    if (data.thumb) url.searchParams.set("t", compactImgBB(data.thumb));
-    return url.toString();
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const isSharedCard =
-    params.has("name") ||
-    params.has("n") ||
-    params.has("agent") ||
-    params.has("a") ||
-    params.has("poster") ||
-    params.has("p");
-
-  if (isSharedCard) {
-    applyDetails({
-      name: params.get("n") || params.get("name") || "",
-      msg: params.get("m") || params.get("msg") || DEFAULT_MSG,
-      agent: params.get("a") || params.get("agent") || DEFAULT_AGENT,
-      phone: "",
-      poster: expandImgBB(params.get("p") || params.get("poster") || ""),
-      thumb: expandImgBB(params.get("t") || params.get("thumb") || ""),
-    });
-    if (formWrap) formWrap.classList.add("hidden");
-    if (agentBar) agentBar.classList.remove("show");
-    setDesktopViewport();
-  } else {
-    setDesktopViewport(); // <-- was setMobileViewport()
-  }
-
-  if (form) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const rawPhone = document
-        .getElementById("f-phone")
-        .value.replace(/\D/g, "");
-      const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
-      const prefix = document.getElementById("f-prefix").value;
-      const rawName = document.getElementById("f-name").value.trim();
-      const fullName = prefix ? `${prefix} ${rawName}` : rawName;
-
-      const payload = {
-        name: fullName,
-        msg: document.getElementById("f-msg").value.trim(),
-        agent: document.getElementById("f-agent").value.trim(),
-        phone,
-        poster: hostedPosterUrl,
-        thumb: hostedThumbUrl,
-      };
-
-      applyDetails(payload);
-      setDesktopViewport();
-      if (formWrap) formWrap.classList.add("hidden");
-      if (agentBar) agentBar.classList.add("show");
-      shortShareUrl = "";
-
-      const copyBtn = document.getElementById("btn-copy");
-      const waBtn = document.getElementById("btn-wa");
-      if (copyBtn) copyBtn.disabled = true;
-      if (waBtn) waBtn.disabled = true;
-      showToast("Creating short link...");
-
-      try {
-        const res = await fetch("/api/save", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const isJson = (res.headers.get("content-type") || "").includes(
-          "application/json",
-        );
-        const data = isJson ? await res.json() : {};
-        if (res.ok && data.id) {
-          shortShareUrl = `${window.location.origin}/c/${data.id}`;
-          showToast("Short link ready!");
-        } else {
-          showToast("Short link failed: " + (data.error || res.status));
-        }
-      } catch {
-        showToast("Short link error — check Console (F12)");
-      } finally {
-        if (copyBtn) copyBtn.disabled = false;
-        if (waBtn) waBtn.disabled = false;
-      }
-    });
-  }
-
-  const editBtn = document.getElementById("btn-edit");
-  if (editBtn) {
-    editBtn.addEventListener("click", () => {
-      resetAnimation();
-      setDesktopViewport(); // <-- was setMobileViewport()
-      if (agentBar) agentBar.classList.remove("show");
-      if (formWrap) {
-        formWrap.classList.remove("hidden");
-        formWrap.scrollTop = 0;
-      }
-    });
-  }
-
-  function fallbackCopy(text) {
+  // Clipboard copy
+  document.getElementById("btn-copy").addEventListener("click", () => {
+    const fakeShareLink = "https://getwillsoonanimation.vercel.app/";
     const ta = document.createElement("textarea");
-    ta.value = text;
+    ta.value = fakeShareLink;
     ta.style.position = "fixed";
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
     ta.focus();
     ta.select();
     try {
-      const ok = document.execCommand("copy");
-      return ok ? Promise.resolve() : Promise.reject();
-    } catch (err) {
-      return Promise.reject(err);
+      document.execCommand("copy");
+      showToast("Share link copied to clipboard");
+    } catch {
+      showToast("Could not copy link");
     } finally {
       document.body.removeChild(ta);
     }
-  }
+  });
 
-  const copyBtnEl = document.getElementById("btn-copy");
-  if (copyBtnEl) {
-    copyBtnEl.addEventListener("click", () => {
-      const link = shortShareUrl || buildShareUrl(currentData);
-      const copyPromise =
-        navigator.clipboard && window.isSecureContext
-          ? navigator.clipboard.writeText(link).catch(() => fallbackCopy(link))
-          : fallbackCopy(link);
-
-      copyPromise
-        .then(() =>
-          showToast(
-            shortShareUrl
-              ? "Short link copied!"
-              : "Long link copied (fallback)",
-          ),
-        )
-        .catch(() => prompt("Copy this link:", link));
-    });
-  }
-
-  const waBtnEl = document.getElementById("btn-wa");
-  if (waBtnEl) {
-    waBtnEl.addEventListener("click", () => {
-      const link = shortShareUrl || buildShareUrl(currentData);
-      const heading = currentData.name
-        ? `🌸 *${currentData.name}, Get Well Soon* 🌸`
-        : `🌸 *Get Well Soon* 🌸`;
-      const text = [
-        heading,
-        ``,
-        `Here’s A Special Get-Well-Soon Card From *${currentData.agent}*, Sent With Warm Wishes And Heartfelt Regards.`,
-        ``,
-        `💌 *View Your Special Card:*`,
-        `${link}`,
-        ``,
-        `Take Care And Get Well Soon! ❤️`,
-      ].join("\n");
-
-      const waUrl = currentData.phone
-        ? `https://wa.me/${currentData.phone}?text=${encodeURIComponent(text)}`
-        : `https://wa.me/?text=${encodeURIComponent(text)}`;
-
-      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.href = waUrl;
-      }
-    });
-  }
+  document.getElementById("btn-wa").addEventListener("click", () => {
+    const agent = document.getElementById("f-agent").value.trim() || "Our Team";
+    const phone = document.getElementById("f-phone").value.replace(/\D/g, "");
+    const text = `Warm Get Well Soon wishes from ${agent}.\n\nView your card: https://getwillsoonanimation.vercel.app/`;
+    const url = phone
+      ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
 })();

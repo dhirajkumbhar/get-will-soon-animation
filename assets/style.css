@@ -157,7 +157,7 @@ body {
      border: 0;
      border-radius: 0;
      box-shadow: none;
-     background: #e8f6f8 url("/assets/img/laptop/lap_open_your_wishes.png") left center / cover no-repeat;
+     background: #e8f6f8 url("/assets/img/laptop//1.png") left center / cover no-repeat;
      display: flex;
      align-items: center;
      justify-content: flex-end;
@@ -165,13 +165,16 @@ body {
 }
 
 .card-content-right {
-     width: min(58vw, 680px);
+     width: min(60vw, 54em);
      display: flex;
      flex-direction: column;
      align-items: center;
      text-align: center;
      gap: 10px;
      margin-right: 2vw;
+     background: white;
+     padding: 5em 0;
+     border-radius: 5em;
 }
 
 .card-header-ecg {
@@ -520,7 +523,7 @@ canvas {
      padding: 26px 32px 28px;
      display: grid;
      grid-template-columns: repeat(2, minmax(0, 1fr));
-     gap: 16px 24px;
+     gap: 25px;
      align-content: start;
      border-radius: 26px;
      border: 3px solid rgba(255, 255, 255, 0.96);
@@ -632,6 +635,12 @@ canvas {
      gap: 7px;
 }
 
+
+.f_1,
+.f_4 {
+     grid-column: 1 / span 2;
+}
+
 .field label {
      display: inline-flex;
      align-items: center;
@@ -688,7 +697,7 @@ canvas {
      width: 100%;
      font: 500 14.5px "Inter", system-ui, sans-serif;
      color: #0b3347;
-     padding: 12px 15px;
+     padding: 15px;
      border-radius: 13px;
      border: 1.5px solid rgba(255, 255, 255, 0.9);
      background: linear-gradient(180deg, #e8f3f8 0%, #f5fbfd 100%);
@@ -711,7 +720,7 @@ canvas {
 }
 
 .field textarea {
-     min-height: 50px;
+     min-height: 90px;
      height: 50px;
      resize: vertical;
 }

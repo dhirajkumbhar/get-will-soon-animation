@@ -135,7 +135,6 @@
           padding: 17px 32px;
      }
 
-     /* ===== MOBILE "DESKTOP SITE" VIEW: CLEAN OPEN YOUR WISHES CARD ===== */
      /* ===== MOBILE "DESKTOP SITE" VIEW: FULL-SCREEN BACKGROUND + CENTERED CARD ===== */
      html.desktop-view #card {
           padding: 40px 28px 160px;
@@ -183,15 +182,6 @@
           padding: 10px 30px;
      }
 
-     html.desktop-view #custom-note {
-          font-size: 28px;
-          max-width: 600px;
-     }
-
-     html.desktop-view .card-sub-wish {
-          font-size: 34px;
-     }
-
      html.desktop-view .pill-agent {
           font-size: 22px;
           padding: 9px 28px;
@@ -235,7 +225,7 @@
 /* ---------- Mobile Portrait Layout (≤ 720px) ---------- */
 @media (max-width: 720px) {
 
-     /* Step 1: Form — keep Form_Bg.png visible behind card */
+     /* Step 1: Form */
      #agent-form-wrap {
           padding: 16px 12px 36px;
           align-items: flex-start;
@@ -329,8 +319,7 @@
           font-size: 16px;
      }
 
-
-     /* Step 2: Open Your Wishes / Countdown — centered on mobile */
+     /* Step 2: Open Your Wishes / Countdown */
      #card {
           padding: 24px 14px 120px;
           display: flex;
@@ -338,9 +327,9 @@
           align-items: center;
           justify-content: center;
           background-color: #f3fbfd;
-          background-image: url("/assets/img//mob/mob_open_your_wishes.png");
+          background-image: url("/assets/img/mob/mob_open_your_wishes.png");
           background-position: center bottom;
-          background-size: contain;
+          background-size: cover;
           background-repeat: no-repeat;
      }
 
@@ -376,14 +365,6 @@
      .pill-badge {
           font-size: 14px;
           padding: 6px 18px;
-     }
-
-     #custom-note {
-          font-size: 15px;
-     }
-
-     .card-sub-wish {
-          font-size: 19px;
      }
 
      .pill-agent {

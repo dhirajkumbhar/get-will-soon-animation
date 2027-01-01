@@ -38,9 +38,6 @@
   function addParticle(px, py, vx, vy, isFloatingIcon) {
     const isPortrait = window.matchMedia("(orientation: portrait)").matches;
     const isLaptop = !isPortrait && window.innerWidth >= 900;
-
-    // Larger floating shapes only on laptop/desktop (30px–50px)
-    // Mobile stays at 26px–42px
     const iconSize = isLaptop ? rand(30, 50) : rand(26, 42);
 
     particles.push({
@@ -87,7 +84,6 @@
 
     if (confettiActive && !reducedMotion && Math.random() < 0.06) {
       const isPortrait = window.matchMedia("(orientation: portrait)").matches;
-      // Faster upward speed on mobile (-3 to -6) vs. laptop (-1 to -2.5)
       const floatSpeed = isPortrait ? -rand(3, 6) : -rand(1, 2.5);
 
       addParticle(
@@ -311,7 +307,7 @@
       uploadBox.classList.add("uploading");
     }
     activeUploads += 1;
-    submitBtn.disabled = true;
+    if (submitBtn) submitBtn.disabled = true;
 
     try {
       const fd = new FormData();
@@ -338,37 +334,41 @@
         uploadBox.classList.remove("uploading");
       }
       activeUploads = Math.max(0, activeUploads - 1);
-      submitBtn.disabled = activeUploads > 0;
+      if (submitBtn) submitBtn.disabled = activeUploads > 0;
     }
   }
 
-  fileInput.addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      showToast("Please select a valid image file.");
-      fileInput.value = "";
-      return;
-    }
-    revokeUrl(localPreviewUrl);
-    localPreviewUrl = URL.createObjectURL(file);
-    previewImg.src = localPreviewUrl;
-    previewWrap.classList.add("show");
-    hostedPosterUrl = "";
-    uploadToImgBB(file, statusEl, (url) => {
-      hostedPosterUrl = url;
+  if (fileInput) {
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Please select a valid image file.");
+        fileInput.value = "";
+        return;
+      }
+      revokeUrl(localPreviewUrl);
+      localPreviewUrl = URL.createObjectURL(file);
+      if (previewImg) previewImg.src = localPreviewUrl;
+      if (previewWrap) previewWrap.classList.add("show");
+      hostedPosterUrl = "";
+      uploadToImgBB(file, statusEl, (url) => {
+        hostedPosterUrl = url;
+      });
     });
-  });
+  }
 
-  removePosterBtn.addEventListener("click", () => {
-    revokeUrl(localPreviewUrl);
-    hostedPosterUrl = "";
-    localPreviewUrl = "";
-    fileInput.value = "";
-    previewImg.removeAttribute("src");
-    previewWrap.classList.remove("show");
-    statusEl.className = "upload-status";
-  });
+  if (removePosterBtn) {
+    removePosterBtn.addEventListener("click", () => {
+      revokeUrl(localPreviewUrl);
+      hostedPosterUrl = "";
+      localPreviewUrl = "";
+      if (fileInput) fileInput.value = "";
+      if (previewImg) previewImg.removeAttribute("src");
+      if (previewWrap) previewWrap.classList.remove("show");
+      if (statusEl) statusEl.className = "upload-status";
+    });
+  }
 
   function compressThumbnail(
     file,
@@ -407,44 +407,51 @@
     });
   }
 
-  thumbFileInput.addEventListener("change", async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      showToast("Please select a valid image file.");
-      thumbFileInput.value = "";
-      return;
-    }
-    revokeUrl(localThumbPreviewUrl);
-    localThumbPreviewUrl = URL.createObjectURL(file);
-    thumbPreviewImg.src = localThumbPreviewUrl;
-    thumbPreviewWrap.classList.add("show");
-    hostedThumbUrl = "";
-    setStatus(thumbStatusEl, "Optimizing thumbnail...", "loading");
-    const fastThumb = await compressThumbnail(file);
-    uploadToImgBB(fastThumb, thumbStatusEl, (url) => {
-      hostedThumbUrl = url;
+  if (thumbFileInput) {
+    thumbFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Please select a valid image file.");
+        thumbFileInput.value = "";
+        return;
+      }
+      revokeUrl(localThumbPreviewUrl);
+      localThumbPreviewUrl = URL.createObjectURL(file);
+      if (thumbPreviewImg) thumbPreviewImg.src = localThumbPreviewUrl;
+      if (thumbPreviewWrap) thumbPreviewWrap.classList.add("show");
+      hostedThumbUrl = "";
+      setStatus(thumbStatusEl, "Optimizing thumbnail...", "loading");
+      const fastThumb = await compressThumbnail(file);
+      uploadToImgBB(fastThumb, thumbStatusEl, (url) => {
+        hostedThumbUrl = url;
+      });
     });
-  });
+  }
 
-  removeThumbBtn.addEventListener("click", () => {
-    revokeUrl(localThumbPreviewUrl);
-    localThumbPreviewUrl = "";
-    hostedThumbUrl = "";
-    thumbFileInput.value = "";
-    thumbPreviewImg.removeAttribute("src");
-    thumbPreviewWrap.classList.remove("show");
-    thumbStatusEl.className = "upload-status";
-  });
+  if (removeThumbBtn) {
+    removeThumbBtn.addEventListener("click", () => {
+      revokeUrl(localThumbPreviewUrl);
+      localThumbPreviewUrl = "";
+      hostedThumbUrl = "";
+      if (thumbFileInput) thumbFileInput.value = "";
+      if (thumbPreviewImg) thumbPreviewImg.removeAttribute("src");
+      if (thumbPreviewWrap) thumbPreviewWrap.classList.remove("show");
+      if (thumbStatusEl) thumbStatusEl.className = "upload-status";
+    });
+  }
 
   function applyDetails(data) {
     currentData = data;
     document.title = data.name
       ? `Dear, ${data.name}, Get Well Soon From ${data.agent}`
       : `Get Well Soon From ${data.agent}`;
-    document.getElementById("agent-credit").textContent = data.agent
-      ? `— From ${data.agent}`
-      : "";
+
+    const agentCreditEl = document.getElementById("agent-credit");
+    if (agentCreditEl) {
+      agentCreditEl.textContent = data.agent ? `— From ${data.agent}` : "";
+    }
+
     posterImg.src = data.poster || localPreviewUrl || DEFAULT_POSTER_SRC;
   }
 
@@ -481,75 +488,82 @@
       poster: expandImgBB(params.get("p") || params.get("poster") || ""),
       thumb: expandImgBB(params.get("t") || params.get("thumb") || ""),
     });
-    formWrap.classList.add("hidden");
-    agentBar.classList.remove("show");
+    if (formWrap) formWrap.classList.add("hidden");
+    if (agentBar) agentBar.classList.remove("show");
     setDesktopViewport();
   } else {
     setMobileViewport();
   }
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const rawPhone = document
-      .getElementById("f-phone")
-      .value.replace(/\D/g, "");
-    const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
-    const prefix = document.getElementById("f-prefix").value;
-    const rawName = document.getElementById("f-name").value.trim();
-    const fullName = prefix ? `${prefix} ${rawName}` : rawName;
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawPhone = document
+        .getElementById("f-phone")
+        .value.replace(/\D/g, "");
+      const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+      const prefix = document.getElementById("f-prefix").value;
+      const rawName = document.getElementById("f-name").value.trim();
+      const fullName = prefix ? `${prefix} ${rawName}` : rawName;
 
-    const payload = {
-      name: fullName,
-      msg: document.getElementById("f-msg").value.trim(),
-      agent: document.getElementById("f-agent").value.trim(),
-      phone,
-      poster: hostedPosterUrl,
-      thumb: hostedThumbUrl,
-    };
+      const payload = {
+        name: fullName,
+        msg: document.getElementById("f-msg").value.trim(),
+        agent: document.getElementById("f-agent").value.trim(),
+        phone,
+        poster: hostedPosterUrl,
+        thumb: hostedThumbUrl,
+      };
 
-    applyDetails(payload);
-    setDesktopViewport();
-    formWrap.classList.add("hidden");
-    agentBar.classList.add("show");
-    shortShareUrl = "";
+      applyDetails(payload);
+      setDesktopViewport();
+      if (formWrap) formWrap.classList.add("hidden");
+      if (agentBar) agentBar.classList.add("show");
+      shortShareUrl = "";
 
-    const copyBtn = document.getElementById("btn-copy");
-    const waBtn = document.getElementById("btn-wa");
-    copyBtn.disabled = true;
-    waBtn.disabled = true;
-    showToast("Creating short link...");
+      const copyBtn = document.getElementById("btn-copy");
+      const waBtn = document.getElementById("btn-wa");
+      if (copyBtn) copyBtn.disabled = true;
+      if (waBtn) waBtn.disabled = true;
+      showToast("Creating short link...");
 
-    try {
-      const res = await fetch("/api/save", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const isJson = (res.headers.get("content-type") || "").includes(
-        "application/json",
-      );
-      const data = isJson ? await res.json() : {};
-      if (res.ok && data.id) {
-        shortShareUrl = `${window.location.origin}/c/${data.id}`;
-        showToast("Short link ready!");
-      } else {
-        showToast("Short link failed: " + (data.error || res.status));
+      try {
+        const res = await fetch("/api/save", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const isJson = (res.headers.get("content-type") || "").includes(
+          "application/json",
+        );
+        const data = isJson ? await res.json() : {};
+        if (res.ok && data.id) {
+          shortShareUrl = `${window.location.origin}/c/${data.id}`;
+          showToast("Short link ready!");
+        } else {
+          showToast("Short link failed: " + (data.error || res.status));
+        }
+      } catch {
+        showToast("Short link error — check Console (F12)");
+      } finally {
+        if (copyBtn) copyBtn.disabled = false;
+        if (waBtn) waBtn.disabled = false;
       }
-    } catch {
-      showToast("Short link error — check Console (F12)");
-    } finally {
-      copyBtn.disabled = false;
-      waBtn.disabled = false;
-    }
-  });
+    });
+  }
 
-  document.getElementById("btn-edit").addEventListener("click", () => {
-    resetAnimation();
-    setMobileViewport();
-    agentBar.classList.remove("show");
-    formWrap.classList.remove("hidden");
-    formWrap.scrollTop = 0;
-  });
+  const editBtn = document.getElementById("btn-edit");
+  if (editBtn) {
+    editBtn.addEventListener("click", () => {
+      resetAnimation();
+      setMobileViewport();
+      if (agentBar) agentBar.classList.remove("show");
+      if (formWrap) {
+        formWrap.classList.remove("hidden");
+        formWrap.scrollTop = 0;
+      }
+    });
+  }
 
   function fallbackCopy(text) {
     const ta = document.createElement("textarea");
@@ -569,45 +583,53 @@
     }
   }
 
-  document.getElementById("btn-copy").addEventListener("click", () => {
-    const link = shortShareUrl || buildShareUrl(currentData);
-    const copyPromise =
-      navigator.clipboard && window.isSecureContext
-        ? navigator.clipboard.writeText(link).catch(() => fallbackCopy(link))
-        : fallbackCopy(link);
+  const copyBtnEl = document.getElementById("btn-copy");
+  if (copyBtnEl) {
+    copyBtnEl.addEventListener("click", () => {
+      const link = shortShareUrl || buildShareUrl(currentData);
+      const copyPromise =
+        navigator.clipboard && window.isSecureContext
+          ? navigator.clipboard.writeText(link).catch(() => fallbackCopy(link))
+          : fallbackCopy(link);
 
-    copyPromise
-      .then(() =>
-        showToast(
-          shortShareUrl ? "Short link copied!" : "Long link copied (fallback)",
-        ),
-      )
-      .catch(() => prompt("Copy this link:", link));
-  });
+      copyPromise
+        .then(() =>
+          showToast(
+            shortShareUrl
+              ? "Short link copied!"
+              : "Long link copied (fallback)",
+          ),
+        )
+        .catch(() => prompt("Copy this link:", link));
+    });
+  }
 
-  document.getElementById("btn-wa").addEventListener("click", () => {
-    const link = shortShareUrl || buildShareUrl(currentData);
-    const heading = currentData.name
-      ? `🌸 *${currentData.name}, Get Well Soon* 🌸`
-      : `🌸 *Get Well Soon* 🌸`;
-    const text = [
-      heading,
-      ``,
-      `Here’s A Special Get-Well-Soon Card From *${currentData.agent}*, Sent With Warm Wishes And Heartfelt Regards.`,
-      ``,
-      `💌 *View Your Special Card:*`,
-      `${link}`,
-      ``,
-      `Take Care And Get Well Soon! ❤️`,
-    ].join("\n");
+  const waBtnEl = document.getElementById("btn-wa");
+  if (waBtnEl) {
+    waBtnEl.addEventListener("click", () => {
+      const link = shortShareUrl || buildShareUrl(currentData);
+      const heading = currentData.name
+        ? `🌸 *${currentData.name}, Get Well Soon* 🌸`
+        : `🌸 *Get Well Soon* 🌸`;
+      const text = [
+        heading,
+        ``,
+        `Here’s A Special Get-Well-Soon Card From *${currentData.agent}*, Sent With Warm Wishes And Heartfelt Regards.`,
+        ``,
+        `💌 *View Your Special Card:*`,
+        `${link}`,
+        ``,
+        `Take Care And Get Well Soon! ❤️`,
+      ].join("\n");
 
-    const waUrl = currentData.phone
-      ? `https://wa.me/${currentData.phone}?text=${encodeURIComponent(text)}`
-      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      const waUrl = currentData.phone
+        ? `https://wa.me/${currentData.phone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
 
-    const win = window.open(waUrl, "_blank", "noopener,noreferrer");
-    if (!win) {
-      window.location.href = waUrl;
-    }
-  });
+      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = waUrl;
+      }
+    });
+  }
 })();

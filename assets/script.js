@@ -492,7 +492,7 @@
     if (agentBar) agentBar.classList.remove("show");
     setDesktopViewport();
   } else {
-    setMobileViewport();
+    setDesktopViewport(); // <-- was setMobileViewport()
   }
 
   if (form) {
@@ -556,7 +556,7 @@
   if (editBtn) {
     editBtn.addEventListener("click", () => {
       resetAnimation();
-      setMobileViewport();
+      setDesktopViewport(); // <-- was setMobileViewport()
       if (agentBar) agentBar.classList.remove("show");
       if (formWrap) {
         formWrap.classList.remove("hidden");
